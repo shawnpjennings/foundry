@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "e9-sample-card",
+  "type": "registry:ui",
+  "title": "E9 sample card",
+  "description": "A local fixture registry item for foundry add's locked test (E9, foundry-sdm; decision 19, 2026-10-03): in no install set, so the test proves foundry add without depending on any library's catalogue. Reads only theme roles.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/e9-sample-card.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\";\n\n/** A sample card for foundry add's test (E9): one registry:ui item that reads only the theme's roles. */\nexport function E9SampleCard({ title, children }: { title: string; children?: ReactNode }) {\n  return (\n    <div data-slot=\"e9-sample-card\" className=\"flex flex-col gap-1 border border-border bg-card p-4 text-card-foreground\">\n      <p className=\"text-sm font-medium\">{title}</p>\n      <div className=\"text-sm text-muted-foreground\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

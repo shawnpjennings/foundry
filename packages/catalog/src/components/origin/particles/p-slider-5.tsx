@@ -1,0 +1,42 @@
+// Origin UI (coss ui) particle p-slider-5 — @coss/p-slider-5 (MIT), installed with shadcn@4.21.0 into
+// components/origin/particles (foundry-qwt); its primitives are the catalog's coss primitives
+// (components/origin). Foundry patch: a named export beside its default (`PSlider5`: the proof page imports it by name)
+// only.
+import { cn } from "@foundry/catalog/lib/utils";
+import { Slider } from "@foundry/catalog/components/origin/slider";
+
+const max = 12;
+const skipInterval = 2;
+const ticks = [...Array(max + 1)].map((_, i) => i);
+
+export default function Particle() {
+  return (
+    <div>
+      <Slider aria-label="Value selector" defaultValue={5} max={max} />
+      <div
+        aria-label="Value scale from 0 to 12"
+        className="mt-3 flex w-full items-center justify-between gap-1 px-2.5 font-medium text-muted-foreground text-xs"
+        role="group"
+      >
+        {ticks.map((_, i) => (
+          <span
+            className="flex w-0 flex-col items-center justify-center gap-2"
+            key={String(i)}
+          >
+            <span
+              className={cn(
+                "h-1 w-px bg-muted-foreground/72",
+                i % skipInterval !== 0 && "h-0.5",
+              )}
+            />
+            <span className={cn(i % skipInterval !== 0 && "opacity-0")}>
+              {i}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export { Particle as PSlider5 };

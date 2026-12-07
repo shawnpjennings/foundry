@@ -1,0 +1,23 @@
+{
+  "name": "foundry",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "cli", "e2e"],
+  "scripts": {
+    "dev": "bun run --cwd apps/studio dev",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun scripts/test-split.ts",
+    "e2e": "bun run --cwd e2e test",
+    "discipline": "bun scripts/discipline.ts",
+    "foundry": "bun cli/src/index.ts",
+    "registry:sources": "bun packages/engine/src/registry/gen-sources.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "react-is": "^19.0.0"
+  }
+}

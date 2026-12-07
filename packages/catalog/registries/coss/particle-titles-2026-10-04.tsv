@@ -1,0 +1,510 @@
+p-accordion-1	Basic accordion
+p-accordion-2	Accordion with one panel open
+p-accordion-3	Accordion allowing multiple panels open
+p-accordion-4	Controlled accordion
+p-alert-1	Basic alert
+p-alert-2	Alert with icon
+p-alert-3	Alert with icon and action buttons
+p-alert-4	Info alert
+p-alert-5	Success alert
+p-alert-6	Warning alert
+p-alert-7	Error alert
+p-alert-dialog-1	Alert dialog
+p-alert-dialog-2	Alert dialog with bare footer
+p-autocomplete-1	Basic autocomplete
+p-autocomplete-10	Autocomplete with grouped items
+p-autocomplete-11	Autocomplete with limited number of results
+p-autocomplete-12	Autocomplete with async items loading
+p-autocomplete-13	Autocomplete form
+p-autocomplete-14	Autocomplete form
+p-autocomplete-15	Pill-shaped autocomplete
+p-autocomplete-16	Address autocomplete with Google Maps Places API
+p-autocomplete-2	Disabled autocomplete
+p-autocomplete-3	Small autocomplete
+p-autocomplete-4	Large autocomplete
+p-autocomplete-5	Autocomplete with label
+p-autocomplete-6	Autocomplete autofilling the input with the highlighted item
+p-autocomplete-7	Autocomplete auto highlighting the first option
+p-autocomplete-8	Autocomplete with clear button
+p-autocomplete-9	Autocomplete with trigger and clear buttons
+p-avatar-1	Avatar with image and fallback
+p-avatar-10	Avatar with notification badge
+p-avatar-11	Rounded avatar with notification badge
+p-avatar-12	Avatar with verified badge
+p-avatar-13	Small overlapping avatar group
+p-avatar-14	Large overlapping avatar group
+p-avatar-2	Fallback-only avatar
+p-avatar-3	Avatars with different sizes
+p-avatar-4	Avatars with different radii
+p-avatar-5	Overlapping avatar group
+p-avatar-6	Avatar with user icon fallback
+p-avatar-7	Avatar with emerald status dot
+p-avatar-8	Avatar with muted status dot
+p-avatar-9	Rounded avatar with top-right emerald status
+p-badge-1	Basic badge
+p-badge-10	Large badge
+p-badge-11	Badge with icon
+p-badge-12	Badge with link
+p-badge-13	Badge with count
+p-badge-14	Full rounded badge (pill)
+p-badge-15	Badge with number after text
+p-badge-16	Status badge - Paid
+p-badge-17	Status badge - Pending
+p-badge-18	Status badge - Failed
+p-badge-19	Selectable badge with checkbox
+p-badge-2	Outline badge
+p-badge-20	Removable badge
+p-badge-3	Secondary badge
+p-badge-4	Destructive badge
+p-badge-5	Info badge
+p-badge-6	Success badge
+p-badge-7	Warning badge
+p-badge-8	Error badge
+p-badge-9	Small badge
+p-breadcrumb-1	Breadcrumb with menu example
+p-breadcrumb-2	Breadcrumb with custom separator
+p-breadcrumb-3	Breadcrumb with home icon for home link only
+p-breadcrumb-4	Breadcrumb with folders icon menu
+p-breadcrumb-5	Breadcrumb with icons before text
+p-breadcrumb-6	Breadcrumb with dot separators
+p-breadcrumb-7	Breadcrumb with select dropdown
+p-button-1	Default button
+p-button-10	Large button
+p-button-11	Extra-large button
+p-button-12	Disabled button
+p-button-13	Icon button
+p-button-14	Small icon button
+p-button-15	Large icon button
+p-button-16	Button with icon
+p-button-17	Link rendered as button
+p-button-18	Custom loading button with manual Spinner
+p-button-19	Expandable show more/less toggle button
+p-button-2	Outline button
+p-button-20	Back link button with chevron
+p-button-21	Card-style button with heading and description
+p-button-22	Directional pad control buttons
+p-button-23	Outline like button with count
+p-button-24	Social login icon buttons
+p-button-26	Star button with count badge
+p-button-27	Button group with QR code icon and sign in
+p-button-28	Button with avatar
+p-button-29	Pill-shaped button with rounded-full styling
+p-button-3	Secondary button
+p-button-30	Button with animated arrow on hover
+p-button-31	Button with keyboard shortcut indicator
+p-button-32	Button with notification badge
+p-button-33	Paired buttons (Cancel/Save)
+p-button-34	Button with animated status dot
+p-button-35	Icon-only copy button with feedback
+p-button-36	Copy button with feedback
+p-button-37	Rotating icon button (FAB-style toggle)
+p-button-38	Social login buttons (Google, X, GitHub)
+p-button-39	Hamburger menu button with animated icon
+p-button-4	Destructive button
+p-button-40	Download button with progress and cancel action
+p-button-41	Button using the built-in loading prop
+p-button-5	Destructive outline button
+p-button-6	Ghost button
+p-button-7	Link button
+p-button-8	Extra-small button
+p-button-9	Small button
+p-calendar-1	Basic calendar
+p-calendar-10	Calendar with rounded range selection style
+p-calendar-11	Calendar with right-aligned navigation
+p-calendar-12	Calendar with week numbers
+p-calendar-13	Calendar with year-only combobox dropdown
+p-calendar-14	Calendar without arrow navigation (dropdown only)
+p-calendar-15	Calendar with current month button
+p-calendar-16	Calendar with today button
+p-calendar-17	Calendar with date input
+p-calendar-18	Calendar with time input
+p-calendar-19	Calendar with time slots (appointment picker)
+p-calendar-2	Calendar with custom cell size
+p-calendar-20	Calendar with date presets
+p-calendar-21	Range calendar with date presets
+p-calendar-22	Two months calendar
+p-calendar-23	Three months calendar
+p-calendar-24	Pricing calendar with custom day buttons
+p-calendar-25	Calendar with 24-hour autocomplete time input
+p-calendar-3	Calendar with date range selection
+p-calendar-4	Calendar with month/year dropdown navigation
+p-calendar-5	Calendar with custom Select dropdown for month/year
+p-calendar-6	Calendar with Combobox dropdown for month/year
+p-calendar-7	Calendar with disabled dates
+p-calendar-8	Calendar with multiple date selection
+p-calendar-9	Calendar with rounded day buttons
+p-card-1	A basic card with header and footer
+p-card-10	Card within a frame with header and footer
+p-card-11	CardFrame with header action
+p-card-2	Authentication card with actions
+p-card-3	Authentication card with separators
+p-card-4	Framed card with footer
+p-card-5	Framed card with header
+p-card-6	Framed card with header and footer
+p-card-7	Framed card with no rounded bottom
+p-card-8	Card within a frame and footer
+p-card-9	Card within a frame and footer
+p-checkbox-1	Basic checkbox
+p-checkbox-2	Disabled checkbox
+p-checkbox-3	Checkbox with description
+p-checkbox-4	Card-style checkbox
+p-checkbox-5	Checkbox form
+p-checkbox-group-1	Basic checkbox group
+p-checkbox-group-2	Checkbox group with disabled items
+p-checkbox-group-3	Checkbox group with parent checkbox
+p-checkbox-group-4	Nested checkbox group with parent
+p-checkbox-group-5	Checkbox group form
+p-collapsible-1	Basic collapsible
+p-combobox-1	Basic combobox
+p-combobox-10	Combobox with input inside popup
+p-combobox-11	Combobox form
+p-combobox-12	Combobox multiple form
+p-combobox-13	Combobox with start addon
+p-combobox-14	Combobox multiple with start addon
+p-combobox-15	Pill-shaped combobox
+p-combobox-16	Timezone combobox
+p-combobox-17	Timezone combobox with search input
+p-combobox-18	Combobox with select trigger
+p-combobox-19	Combobox multiple with stacked chips
+p-combobox-2	Disabled combobox
+p-combobox-20	Combobox multiple with stacked divided chips
+p-combobox-3	Small combobox
+p-combobox-4	Large combobox
+p-combobox-5	Combobox with label
+p-combobox-6	Combobox auto highlighting the first option
+p-combobox-7	Combobox with clear button
+p-combobox-8	Combobox with grouped items
+p-combobox-9	Combobox with multiple selection
+p-command-1	Command palette with dialog
+p-command-2	Command palette with AI assistant
+p-context-menu-1	Basic context menu
+p-context-menu-2	Context menu with link items
+p-context-menu-3	Nested context menu
+p-context-menu-4	Context menu with checkbox items
+p-context-menu-5	Context menu with group labels
+p-context-menu-6	Context menu with icons
+p-context-menu-7	Context menu with radio group
+p-context-menu-8	Context menu with switch checkbox items
+p-date-picker-1	Basic date picker
+p-date-picker-2	Date range picker
+p-date-picker-3	Date picker with field and dropdown navigation
+p-date-picker-4	Date picker with presets
+p-date-picker-5	Date picker with input
+p-date-picker-6	Date picker that closes on select
+p-date-picker-7	Multiple dates picker
+p-date-picker-8	Date picker with select-like trigger
+p-date-picker-9	Two months calendar with range date
+p-dialog-1	Dialog with form
+p-dialog-2	Dialog opened from menu
+p-dialog-3	Nested dialogs
+p-dialog-4	Dialog with close confirmation
+p-dialog-5	Dialog with long content
+p-dialog-6	Dialog with bare footer
+p-drawer-1	Simple bottom drawer with close button
+p-drawer-10	Edit profile form with default and bare footer variants
+p-drawer-11	Mobile menu drawer from the left
+p-drawer-12	Responsive edit profile: dialog on desktop, drawer on mobile
+p-drawer-13	Responsive actions menu: menu on desktop, drawer on mobile
+p-drawer-14	Left drawer with swipe area
+p-drawer-2	Bottom drawer without drag bar
+p-drawer-3	Drawer with close button
+p-drawer-4	Inset variant drawers for all four positions
+p-drawer-5	Straight variant drawers for all four positions
+p-drawer-6	Scrollable content with terms and conditions
+p-drawer-7	Nested bottom drawers with centered content
+p-drawer-8	Nested right drawers with inset variant
+p-drawer-9	Bottom drawer with snap points
+p-empty-1	Empty state with icon and actions
+p-field-1	Field with description
+p-field-10	Field with textarea
+p-field-11	Field with select
+p-field-12	Field with checkbox
+p-field-13	Field with checkbox group
+p-field-14	Field with radio group
+p-field-15	Field with toggle switch
+p-field-16	Field with slider
+p-field-17	Field with number field
+p-field-18	Complete form built with field
+p-field-2	Field with required indicator
+p-field-3	Field in disabled state
+p-field-4	Field showing validation error
+p-field-5	Show field validity state
+p-field-6	Input group with field
+p-field-7	Field with autocomplete
+p-field-8	Field with combobox
+p-field-9	Field with multiple selection combobox
+p-fieldset-1	Fieldset with multiple fields
+p-form-1	Input in a form
+p-form-2	Form with zod validation
+p-frame-1	Basic frame
+p-frame-2	Frame with collapsible content and delete button
+p-frame-3	Frame with multiple separated panels
+p-frame-4	Frame with multiple stacked panels
+p-group-1	Basic group
+p-group-10	Nested groups
+p-group-11	Group with popup
+p-group-12	Group with input group
+p-group-13	Group with menu
+p-group-14	Group with select
+p-group-15	Group with search
+p-group-16	Group with add button and input
+p-group-17	Group with input and currency text
+p-group-18	Group with select and input
+p-group-19	Group with input and select
+p-group-2	Group with input
+p-group-20	Group with input and text button
+p-group-22	Group with two number inputs for range
+p-group-23	Group with filter label, combobox multi-select, and remove button
+p-group-3	Small group
+p-group-4	Large group
+p-group-5	Group with disabled button
+p-group-6	Group with default button
+p-group-7	Group with start text
+p-group-8	Group with end text
+p-group-9	Vertical group
+p-input-1	Basic input
+p-input-10	Input group mimicking a URL bar
+p-input-11	Input group with keyboard shortcut
+p-input-12	Input group with start loading spinner
+p-input-13	Input with label and required indicator
+p-input-14	Input with optional label
+p-input-15	Input with custom border and background
+p-input-16	Input group with end loading spinner
+p-input-17	Read-only input
+p-input-18	Input with characters remaining counter
+p-input-19	Pill-shaped input
+p-input-2	Small input
+p-input-3	Large input
+p-input-4	Disabled input
+p-input-5	File input
+p-input-6	Input with label
+p-input-7	Input with button using Group
+p-input-8	Input with start text and end tooltip
+p-input-9	Password input with toggle visibility
+p-input-group-1	Basic input group
+p-input-group-10	Input group with badge
+p-input-group-11	Input group with keyboard shortcut
+p-input-group-12	Input group with inner label
+p-input-group-13	Small input group
+p-input-group-14	Large input group
+p-input-group-15	Disabled input group
+p-input-group-16	Input group with loading spinner
+p-input-group-17	Input group with textarea
+p-input-group-18	Input group with badge and menu
+p-input-group-19	Mini editor built with input group and toggle
+p-input-group-2	Input group with end icon
+p-input-group-20	Input group with search icon
+p-input-group-21	Input group with start tooltip
+p-input-group-22	Input group with clear button
+p-input-group-23	Search input group with loader and voice button
+p-input-group-24	Input group with character counter
+p-input-group-26	Password input with strength indicator
+p-input-group-27	Code snippet input with language selector
+p-input-group-28	Message composer with attachment buttons
+p-input-group-29	Chat input with voice and send buttons
+p-input-group-3	Input group with start text
+p-input-group-4	Input group with end text
+p-input-group-5	Input group with start and end text
+p-input-group-6	Input group with number field
+p-input-group-7	Input group with end tooltip
+p-input-group-8	Input group with icon button
+p-input-group-9	Input group with button
+p-kbd-1	Keyboard shortcuts display
+p-menu-1	Basic menu
+p-menu-2	Menu with hover
+p-menu-3	Menu with checkbox
+p-menu-4	Menu with radio group
+p-menu-5	Menu with link
+p-menu-6	Menu with group labels
+p-menu-7	Nested menu
+p-menu-8	Menu close on click
+p-menu-9	Menu with checkbox items as switches
+p-meter-1	Basic meter
+p-meter-2	Simple meter
+p-meter-3	Meter with formatted value
+p-meter-4	Meter with range
+p-navigation-1	Segmented navigation built with links
+p-navigation-2	Small segmented navigation built with links
+p-navigation-3	Large segmented navigation built with links
+p-number-field-1	Basic number field
+p-number-field-10	Number field in form
+p-number-field-11	Pill-shaped number field
+p-number-field-2	Small number field
+p-number-field-3	Large number field
+p-number-field-4	Disabled number field
+p-number-field-5	Number field with label
+p-number-field-6	Number field with scrub
+p-number-field-7	Number field with range
+p-number-field-8	Number field with formatted value
+p-number-field-9	Number field with step
+p-otp-field-1	Basic OTP field
+p-otp-field-10	Masked OTP field
+p-otp-field-2	Large OTP field
+p-otp-field-3	OTP field with separator
+p-otp-field-4	OTP field with label
+p-otp-field-6	OTP field with custom sanitization
+p-otp-field-7	OTP field with auto validation
+p-otp-field-8	Alphanumeric OTP field
+p-otp-field-9	OTP field with placeholder hints
+p-pagination-1	Pagination example
+p-pagination-2	Pagination with previous and next buttons only
+p-pagination-3	Pagination with select, and previous and next buttons
+p-popover-1	Popover with a form
+p-popover-2	Popover with close button
+p-popover-3	Animated popovers
+p-popover-4	Split button with popover to confirm multiple occurrences
+p-preview-card-1	Preview card with popup
+p-progress-1	Basic progress bar
+p-progress-2	Progress with label and value
+p-progress-3	Progress with formatted value
+p-radio-group-1	Basic radio group
+p-radio-group-10	Color palette radio cards in a four-column grid
+p-radio-group-2	Disabled radio group
+p-radio-group-3	Radio group with description
+p-radio-group-4	Radio group card
+p-radio-group-5	Radio group in form
+p-radio-group-6	Theme selector with image cards
+p-radio-group-7	Small segmented control built with a radio group
+p-radio-group-8	Segmented control built with a radio group
+p-radio-group-9	Large segmented control built with a radio group
+p-scroll-area-1	Basic scroll area
+p-scroll-area-2	Horizontal scroll area
+p-scroll-area-3	Scroll area with both directions
+p-scroll-area-4	Scroll area with fading edges
+p-scroll-area-5	Horizontal scroll area with scrollbar gutter
+p-select-1	Basic select
+p-select-10	Select with object values
+p-select-11	Select in form
+p-select-12	Select with disabled items
+p-select-13	Timezone select
+p-select-14	Status select with colored dot
+p-select-15	Pill-shaped select trigger
+p-select-16	Select with left text label
+p-select-17	Select with country flags
+p-select-18	Select with description in options only
+p-select-19	Select with avatars
+p-select-2	Small select
+p-select-20	Rich select with avatars and usernames
+p-select-21	Auto width select
+p-select-22	Select with custom border and background
+p-select-23	Select with label
+p-select-24	Color palette select with three-color swatches
+p-select-3	Large select
+p-select-4	Disabled select
+p-select-5	Select without item alignment
+p-select-6	Select with groups
+p-select-7	Multiple select
+p-select-8	Select with icon
+p-select-9	Select options with icon
+p-separator-1	Separator with horizontal and vertical orientations
+p-sheet-1	Basic sheet
+p-sheet-2	Sheet inset
+p-sheet-3	Sheet position
+p-skeleton-1	Basic skeleton
+p-skeleton-2	Skeleton only
+p-slider-1	Basic slider
+p-slider-10	Range slider with collision behavior swap
+p-slider-11	Slider with icons
+p-slider-12	Slider with input
+p-slider-13	Range slider with inputs
+p-slider-14	Slider with increment and decrement buttons
+p-slider-15	Price range slider
+p-slider-16	Emoji rating slider
+p-slider-17	Vertical slider
+p-slider-18	Vertical range slider
+p-slider-19	Vertical slider with input
+p-slider-2	Slider with label and value
+p-slider-20	Equalizer with vertical sliders
+p-slider-21	Object position sliders with reset
+p-slider-22	Price slider with histogram
+p-slider-23	Slider in form
+p-slider-3	Disabled slider
+p-slider-4	Slider with reference labels
+p-slider-5	Slider with ticks
+p-slider-6	Slider with labels above
+p-slider-7	Range slider
+p-slider-8	Slider with 3 thumbs
+p-slider-9	Range slider with collision behavior none
+p-spinner-1	Basic spinner
+p-switch-1	Basic switch
+p-switch-2	Disabled switch
+p-switch-3	Switch with description
+p-switch-4	Switch card
+p-switch-5	Switch in form
+p-switch-6	Custom size switch
+p-switch-7	Weekly availability editor with time range combobox pickers
+p-switch-8	Weekly availability editor with grouped time range controls
+p-switch-9	Weekly availability editor with From/To labeled time groups
+p-table-1	Basic table
+p-table-2	Frame with card-style table
+p-table-3	Table with TanStack Table and checkboxes
+p-table-4	Table with TanStack Table, sorting, and pagination
+p-table-5	Card-style table variant
+p-table-6	CardFrame with TanStack Table and checkboxes
+p-table-7	CardFrame with card-style table
+p-table-8	CardFrame with TanStack Table, sorting, and pagination
+p-tabs-1	Segmented control built with tabs
+p-tabs-10	Tabs with count badge
+p-tabs-11	Vertical tabs with underline and icon before name
+p-tabs-12	Tabs with icon only and count badge
+p-tabs-13	Tabs with icon only and grouped tooltips
+p-tabs-14	Small segmented control built with tabs
+p-tabs-15	Large segmented control built with tabs
+p-tabs-2	Tabs with underline
+p-tabs-3	Vertical tabs
+p-tabs-4	Vertical tabs with underline
+p-tabs-5	Tabs with full rounded triggers
+p-tabs-6	Tabs with icon before name
+p-tabs-7	Tabs with icon before name and underline
+p-tabs-8	Tabs with icon only
+p-tabs-9	Tabs with underline and icon on top
+p-textarea-1	Basic textarea
+p-textarea-10	Read-only textarea
+p-textarea-11	Textarea with characters remaining counter
+p-textarea-12	Textarea field with required indicator
+p-textarea-13	Shorter textarea with fixed height
+p-textarea-14	Textarea with button aligned right
+p-textarea-15	Textarea with button aligned left
+p-textarea-2	Small textarea
+p-textarea-3	Large textarea
+p-textarea-4	Disabled textarea
+p-textarea-5	Textarea with label
+p-textarea-6	Textarea in form
+p-textarea-7	Textarea with label and required indicator
+p-textarea-8	Textarea with optional label
+p-textarea-9	Textarea with custom border and background
+p-toast-1	Default stacked toast with title and description
+p-toast-10	Deduplicated success toast
+p-toast-11	Deduplicated error toast
+p-toast-12	Anchored deduplicated success toast
+p-toast-13	Anchored deduplicated error toast
+p-toast-2	Stacked toasts by semantic type (success, error, info, warning)
+p-toast-3	Loading-state stacked toast
+p-toast-4	Stacked toast with primary action (undo)
+p-toast-5	Promise-based stacked toast
+p-toast-6	Stacked toasts with varying content height
+p-toast-7	Anchored tooltip-style toast after copy
+p-toast-8	Anchored error toast after async failure
+p-toast-9	Long-running promise toast with cancel
+p-toggle-1	Basic toggle
+p-toggle-2	Toggle with outline
+p-toggle-3	Toggle with icon
+p-toggle-4	Small toggle
+p-toggle-5	Large toggle
+p-toggle-6	Disabled toggle
+p-toggle-7	Toggle icon group
+p-toggle-8	Bookmark toggle with tooltip and success toast
+p-toggle-group-1	Basic toggle group
+p-toggle-group-2	Small toggle group
+p-toggle-group-3	Large toggle group
+p-toggle-group-4	Toggle group with outline
+p-toggle-group-5	Vertical toggle group with outline
+p-toggle-group-6	Disabled toggle group
+p-toggle-group-7	Toggle group with disabled item
+p-toggle-group-8	Multiple selection toggle group
+p-toggle-group-9	Toggle group with tooltips
+p-toolbar-1	Toolbar with toggles, buttons, and select
+p-tooltip-1	Basic tooltip
+p-tooltip-2	Grouped tooltips
+p-tooltip-3	Toggle group animated tooltip
+p-tooltip-4	Vertical group with animated tooltip

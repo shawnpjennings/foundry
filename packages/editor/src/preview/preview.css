@@ -1,0 +1,1113 @@
+/*
+ * The preview's stylesheet (Tailwind entry): the catalog, plus this folder's classes as a source.
+ * Theme side only — every rule here styles something inside a theme scope ([data-foundry-theme]) and
+ * reads only the theme's variables (roles, tokens), never a literal colour. The host around the panes
+ * (well, backdrop, layout, captions) is the chrome's (chrome.css, the studio), not here.
+ *
+ *   .fpv-pane / .fpv-unset  the pane box and the unset banner (K3 AC 7)
+ *   .fks-*                  the kitchen sink's furniture (K3): sections, states rows, swatches, specimen;
+ *                           the Registries groups and item tiles (K4)
+ *   .fpg-*                  the composed pages (K5): frames, the rail, the page header, the pages
+ */
+@import "@foundry/catalog/styles.css";
+@source "./";
+
+@layer components {
+  /* The pane box: padding on the bundle's spacing scale; overlays position against it. Its colour
+     scheme is its own mode's, never inherited from the chrome around it (U1 AC 5: the chrome's
+     light/dark toggle changes nothing in the preview). */
+  .fpv-pane {
+    position: relative;
+    min-width: 0;
+    padding: calc(var(--spacing-base) * var(--density) * 3);
+    isolation: isolate;
+    color-scheme: light;
+  }
+  .fpv-pane[data-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  /* ---------- The unset banner: this pane is the other mode's copy ----------
+     The banner element (the test id) is the whole space it takes, its gap included, so the panes are out of step by
+     exactly its height; the box inside draws it. */
+  .fpv-unset {
+    padding-bottom: calc(var(--spacing-base) * var(--density) * 3);
+  }
+  .fpv-unset__box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(var(--spacing-base) * var(--density) * 0.5) calc(var(--spacing-base) * var(--density));
+    padding: max(calc(var(--spacing-base) * var(--density)), calc(var(--radius) * 0.6)) max(calc(var(--spacing-base) * var(--density) * 1.5), calc(var(--radius) * 0.6));
+    border: var(--bw-default) dashed var(--border-strong);
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-size: calc(var(--font-size-base) * 0.875);
+    line-height: 1.4;
+  }
+  .fpv-unset__tag {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-synthesis: none;
+    letter-spacing: var(--tracking-label);
+  }
+
+  /* ---------- Kitchen sink: sections ---------- */
+  /* Frames (foundry-j35): every box here drawn with the bundle's corner (border-radius: var(--radius)) pads by at least
+     max(2u, 0.6 × radius) on every side, so at a large radius its label and first row clear the curve instead of
+     crowding into it (0.6 keeps a text corner inside the arc: (1 − 0.6) × √2 < 1). */
+  .fks {
+    --fks-u: calc(var(--spacing-base) * var(--density));
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 4);
+  }
+  .fks-section {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 3);
+    min-width: 0;
+  }
+  /* Sections skip rendering while off screen (content-visibility): an edit re-styles every element under
+     the pane, so a long sink made each edit cost more (U2 AC 3, U8 AC 3: 100 ms). Actions stays rendered (the
+     first screen). Navigation skips too since foundry-4ot: the browser renders a skipped part once it comes within
+     1.5 viewports of the screen, so even at the top of the sink the rendered set reached far below it, and an edit
+     to a token (both panes) re-styled about 590 elements per pane where 260 are within reach; with Navigation and
+     Forms' groups skipping, a typed key costs about a third of the style work. Script can
+     still read any style or box in a skipped part (the browser computes it on demand; Recharts sizes a
+     chart from getBoundingClientRect on mount, which works there too). Two things do not run in a skipped
+     part: ResizeObserver callbacks (a chart that is off screen when the pane resizes catches up when it
+     comes back) and CSS transitions — so an off-screen section (`data-offscreen`, SinkSection) runs none,
+     and a state a spec forces on it, or an edit, reads its end value instead of a frozen first frame (in a
+     section that stays rendered it only means an off-screen change lands without its fade).
+     `.fks-cv` marks smaller parts inside sections (sections/parts.tsx Part, marked `data-offscreen` the same way,
+     foundry-x63). overflow-clip-margin keeps shadows and rings at a part's edge unclipped. */
+  .fks-section:not([data-testid="foundry-section-actions"]),
+  .fks-cv {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 24rem;
+    overflow-clip-margin: calc(var(--fks-u) * 3);
+  }
+  .fks-section[data-offscreen] *,
+  .fks-section[data-offscreen] *::before,
+  .fks-section[data-offscreen] *::after,
+  .fks-reg-sub[data-offscreen] *,
+  .fks-reg-sub[data-offscreen] *::before,
+  .fks-reg-sub[data-offscreen] *::after,
+  .fks-cv[data-offscreen] *,
+  .fks-cv[data-offscreen] *::before,
+  .fks-cv[data-offscreen] *::after {
+    transition: none !important;
+    /* Looping specimens hold still off screen (as Registries' Motion does for K4's): since the whole sink mounts
+       without a scroll (foundry-6as), some eighty spinners, pulses, shimmers and the marquee kept the page drawing a
+       frame every vsync for parts nobody sees. */
+    animation-play-state: paused !important;
+  }
+
+  /* A run of a section in a part of its own (LaterPart): spaced like the section around it. */
+  .fks-part {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 3);
+    min-width: 0;
+  }
+  .fks-section + .fks-section {
+    padding-top: calc(var(--fks-u) * 4);
+    border-top: var(--bw-thin) solid var(--border);
+  }
+  .fks-section__head {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.5);
+  }
+  .fks-section__title {
+    color: var(--foreground);
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+    line-height: 1.15;
+  }
+  .fks-section__lede {
+    max-width: 62ch;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+  .fks-sub {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+    min-width: 0;
+  }
+  .fks-sub__title {
+    color: var(--muted-foreground);
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * 0.8125);
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fks-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-stack,
+  .fks-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .fks-stack {
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: calc(var(--fks-u) * 2.5);
+  }
+  .fks-hint {
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.8125);
+  }
+  .fks-key {
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-base) * 0.75);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* A later bead's place: dashed, quiet, and says which bead fills it. */
+  .fks-pending {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.5);
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border: var(--bw-thin) dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--muted-foreground);
+  }
+  .fks-pending__tag {
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-base) * 0.75);
+  }
+  .fks-pending__text {
+    max-width: 62ch;
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+
+  /* ---------- States rows: three to a line in a narrow pane, all six on one line in a wide one ---------- */
+  .fks-matrix {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 2.5);
+  }
+  .fks-states {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fks-u);
+    min-width: 0;
+  }
+  .fks-states__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fks-u);
+    color: var(--foreground);
+    font-size: calc(var(--font-size-base) * 0.875);
+    font-weight: 600;
+  }
+  .fks-states__cells {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--fks-u) * 2) calc(var(--fks-u) * 2);
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+  }
+  @container (min-width: 820px) {
+    .fks-states__cells {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  /* A narrow pane (1440 with Get Code open, U1): three columns would overlap wide buttons, so the cells
+     take their own width and wrap. */
+  @container (max-width: 440px) {
+    .fks-states__cells {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .fks-cell__specimen {
+      inline-size: auto;
+    }
+  }
+  /* Each cell centres its specimen and the state's name under it (foundry-j35: left-aligned captions under specimens
+     that read as centred, and a focus ring's offset made the focused one look pushed off its caption). */
+  .fks-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fks-u);
+    min-width: 0;
+  }
+  .fks-cell__specimen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: calc(var(--fks-u) * 5);
+  }
+  .fks-cell__caption {
+    text-align: center;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-base) * 0.75);
+  }
+
+  /* ---------- Surfaces ---------- */
+  .fks-ladder,
+  .fks-ladder__step {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+  }
+  .fks-ladder {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  .fks-ladder__step {
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+  .fks-ladder__step--lift {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md);
+  }
+  .fks-ladder__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fks-u);
+  }
+  .fks-ladder__note {
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+  .fks-ladder .fks-key {
+    color: inherit;
+  }
+  .fks-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-swatch,
+  .fks-elevation {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: calc(var(--fks-u) * 0.25);
+    min-block-size: calc(var(--fks-u) * 8);
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+  }
+  .fks-swatch {
+    background-color: var(--fks-fill);
+    color: var(--fks-ink);
+  }
+  .fks-swatch .fks-key {
+    color: inherit;
+  }
+  .fks-swatch__label {
+    font-size: calc(var(--font-size-base) * 0.875);
+    font-weight: 600;
+  }
+  .fks-elevation {
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  /* The Rail ladder: a strip of rail at the bundle's rail width, its steps inside, its border on the edge. */
+  .fks-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fks-u);
+    inline-size: min(100%, var(--sidebar-width, 16rem));
+    padding: calc(var(--fks-u) * 1.5);
+    border-right: var(--bw-default) solid var(--sidebar-border);
+    background-color: var(--sidebar);
+    color: var(--sidebar-foreground);
+  }
+  .fks-rail__step {
+    min-block-size: 0;
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border-color: transparent;
+  }
+  .fks-rail__step--ring {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.25);
+    border-radius: var(--radius);
+    outline: var(--bw-default) solid var(--sidebar-ring);
+    outline-offset: calc(var(--bw-default) * -1);
+  }
+  .fks-rail__edge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(var(--fks-u) * 0.25);
+    padding-top: var(--fks-u);
+    text-align: end;
+  }
+  .fks-rail .fks-key {
+    color: inherit;
+  }
+
+  .fks-lines {
+    display: grid;
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-line {
+    display: grid;
+    grid-template-columns: minmax(3rem, 1fr) auto auto 4.5rem;
+    align-items: center;
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-line__rule {
+    display: block;
+    border-top-style: solid;
+  }
+
+  /* ---------- Data ---------- */
+  /* K2: the chart at a fixed height (the pane decides the width); progress bars and the list at a reading width. */
+  .fks-chart {
+    aspect-ratio: auto;
+    block-size: calc(var(--fks-u) * 28);
+    inline-size: 100%;
+  }
+  .fks-progress,
+  .fks-list-card {
+    max-inline-size: 32rem;
+  }
+  .fks-palette {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fks-palette__step {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.25);
+    min-width: 0;
+  }
+  .fks-palette__well {
+    display: flex;
+    align-items: flex-end;
+    block-size: calc(var(--fks-u) * 12);
+    margin-bottom: calc(var(--fks-u) * 0.5);
+    border-bottom: var(--bw-thin) solid var(--border-strong);
+  }
+  .fks-palette__bar {
+    display: block;
+    inline-size: 100%;
+    border-radius: calc(var(--radius) * 0.4) calc(var(--radius) * 0.4) 0 0;
+  }
+
+  /* ---------- Type specimen: heading steps are base × ratioⁿ ---------- */
+  .fks-specimen {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 2.5);
+  }
+  .fks-spec {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.5);
+    min-width: 0;
+  }
+  .fks-spec__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fks-u);
+    color: var(--muted-foreground);
+  }
+  .fks-spec__meta .fks-swatch__label {
+    font-size: calc(var(--font-size-base) * 0.75);
+  }
+  .fks-type {
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+  .fks-type--h1,
+  .fks-type--h2,
+  .fks-type--h3,
+  .fks-type--h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fks-type--h1 {
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio) * var(--type-ratio) * var(--type-ratio));
+    line-height: 1.05;
+  }
+  .fks-type--h2 {
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio) * var(--type-ratio));
+    line-height: 1.1;
+  }
+  .fks-type--h3 {
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio));
+    line-height: 1.2;
+  }
+  .fks-type--h4 {
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    line-height: 1.3;
+  }
+  .fks-type--body {
+    max-width: 65ch;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+  }
+  .fks-type--small,
+  .fks-type--dim {
+    font-family: var(--font-body);
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+  .fks-type--small {
+    color: var(--muted-foreground);
+  }
+  .fks-type--dim {
+    color: var(--dim);
+  }
+  .fks-link {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+  }
+  .fks-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---------- The Registries gallery (decision 20, foundry-6as; ./gallery/RegistriesGallery.tsx) ---------- */
+  /* Its index: each source on a line, its groups after it; every entry a link-like button with its count. */
+  .fgl-index {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.75);
+    padding-bottom: calc(var(--fks-u) * 2);
+    border-bottom: var(--bw-thin) solid var(--border);
+  }
+  .fgl-index__source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(var(--fks-u) * 0.5) calc(var(--fks-u) * 1.5);
+  }
+  .fgl-index__link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    font: inherit;
+    font-size: calc(var(--font-size-base) * 0.875);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .fgl-index__link--source {
+    color: var(--foreground);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+  .fgl-index__link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .fgl-index__link:focus-visible {
+    outline: var(--bw-thin) solid var(--ring);
+    outline-offset: 2px;
+  }
+  .fgl-opening {
+    padding: calc(var(--fks-u) * 4) 0;
+  }
+  .fks-code {
+    overflow-x: auto;
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border-radius: var(--radius);
+    background-color: var(--code-background);
+    color: var(--code-foreground);
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-base) * 0.875);
+    line-height: 1.6;
+  }
+  .fks-code__keyword {
+    color: var(--code-keyword);
+  }
+  .fks-code__string {
+    color: var(--code-string);
+  }
+  .fks-code__comment {
+    color: var(--code-comment);
+  }
+  .fks-code__function {
+    color: var(--code-function);
+  }
+  .fks-code__number {
+    color: var(--code-number);
+  }
+
+  /* ---------- Registries (K4): one group per source, item tiles in a grid ---------- */
+  .fks-reg {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+    min-width: 0;
+  }
+  .fks-reg + .fks-reg {
+    padding-top: calc(var(--fks-u) * 2);
+    border-top: var(--bw-thin) dashed var(--border);
+  }
+  .fks-reg__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fks-u);
+  }
+  .fks-reg__title {
+    color: var(--foreground);
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  /* The flavor tag beside a source's title is a tag, not a frame: the ladder's small corner (radius × 0.4, as the
+     catalog's key caps and small buttons), its sides clear of that corner. */
+  .fks-reg__flavor {
+    padding: 0 max(calc(var(--fks-u) * 0.75), calc(var(--radius) * 0.25));
+    border: var(--bw-thin) solid var(--border-strong);
+    border-radius: calc(var(--radius) * 0.4);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-base) * 0.75);
+  }
+  .fks-reg__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  /* assistant-ui's sections (foundry-d16): a full-width run of items under its own heading. */
+  .fks-reg-sub {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fks-u);
+    min-width: 0;
+  }
+  .fks-reg-sub + .fks-reg-sub {
+    padding-top: var(--fks-u);
+  }
+  .fks-reg-sub__title {
+    color: var(--muted-foreground);
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * 0.875);
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fks-reg-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fks-u);
+    min-width: 0;
+    padding: max(calc(var(--fks-u) * 2), calc(var(--radius) * 0.6));
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+  }
+  .fks-reg-item--wide {
+    grid-column: 1 / -1;
+  }
+  /* An item's frame before its caption and specimen mount (./sections/later.tsx, foundry-6as): about a caption and a
+     short specimen tall, so the grid around it moves little when it fills. */
+  .fks-reg-item--place {
+    min-height: calc(var(--fks-u) * 14);
+  }
+  /* A `foundry add` entry (E9): what was added, as a definition list. */
+  .fks-added {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: calc(var(--fks-u) * 0.5) var(--fks-u);
+    font-size: calc(var(--font-size-base) * 0.8125);
+  }
+  .fks-added dt {
+    color: var(--muted-foreground);
+  }
+  .fks-added dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fks-u) * 0.5);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .fks-reg-item__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fks-u);
+    color: var(--foreground);
+  }
+  /* Layout containment makes the specimen the box a `position: fixed` part of an item is placed in (Base UI's meter
+     and progress keep a visually hidden "x" at the top left of the viewport; foundry-j35): what an item draws stays
+     inside its frame's padding, clear of the frame's corner. */
+  .fks-reg-item__specimen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--fks-u);
+    min-width: 0;
+    min-block-size: calc(var(--fks-u) * 6);
+    contain: layout;
+  }
+  /* Looping specimens hold still while off screen (Registries' Motion). */
+  .fks-motion[data-offscreen] *,
+  .fks-motion[data-offscreen] *::before,
+  .fks-motion[data-offscreen] *::after {
+    animation-play-state: paused !important;
+  }
+  /* One-shot entrance animations (tw-animate-css `animate-in`: the code diff's and the terminal block's lines) do
+     not run on still parts. In a skipped (off-screen) part an entrance animation holds its first frame, opacity 0,
+     until the part renders, so a read of the sink changed later under a spec that did nothing to it (K3 AC 2
+     flaked on exactly these lines, before U5–U7 too). The sink is a still preview: the lines show at their end. */
+  .fks-cv .animate-in {
+    animation: none !important;
+  }
+
+  /* Avatar-stack members: initials on the muted surface, at the bundle's avatar radius. */
+  .fks-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--cmp-avatar-radius, 9999px);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-size: calc(var(--font-size-base) * 0.75);
+    font-weight: 600;
+  }
+
+  /* ---------- Pages (K5): each page a framed window that scrolls on its own ---------- */
+  /* The window (caption + frame) is the container a page lays itself out against (foundry-9nm). Its queries are
+     in em, the pane's base font size, so a theme with larger type switches to the narrow layout sooner. */
+  .fpg-window {
+    container: fpg-page / inline-size;
+  }
+  .fpg-frame {
+    --fpg-canvas: var(--background);
+    --fpg-canvas-ink: var(--foreground);
+    --fpg-ring: var(--ring);
+    position: relative;
+    overflow: hidden;
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    /* A word wider than its box breaks rather than running under the frame's edge or over its neighbour. */
+    overflow-wrap: break-word;
+  }
+  .fpg-scroll {
+    position: relative;
+    min-width: 0;
+    overflow-y: auto;
+  }
+  .fpg-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: calc(var(--fks-u) * 3);
+  }
+
+  /* The page header: the header group. Nav items inside read the header's colours: the tables'
+     nav-item rows speak of foreground/background (and shadcn's sidebar keys), remapped here. */
+  .fpg-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fks-u) calc(var(--fks-u) * 2);
+    min-block-size: var(--header-height, 3.5rem);
+    /* Block padding only shows when the title and the actions wrap onto two lines (a narrow page). */
+    padding: calc(var(--fks-u) * 0.5) calc(var(--fks-u) * 2);
+    border-bottom: var(--bw-thin) solid var(--header-border, var(--border));
+    background-color: var(--header, var(--background));
+    color: var(--header-foreground, var(--foreground));
+    --foreground: var(--header-foreground, var(--fpg-canvas-ink));
+    --background: var(--header, var(--fpg-canvas));
+    --sidebar-foreground: var(--header-foreground, var(--fpg-canvas-ink));
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+  }
+  [data-header-sticky="true"] .fpg-header {
+    position: sticky;
+    top: 0;
+  }
+  .fpg-header__title {
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fpg-header__actions {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fks-u) * 0.5);
+  }
+
+  /* Nav items (INTERACTION_TABLES family nav-item: default, hover, active, selected, focus). */
+  .fpg-nav {
+    display: flex;
+    gap: calc(var(--fks-u) * 0.25);
+  }
+  .fpg-nav--rail {
+    flex-direction: column;
+  }
+  .fpg-nav--bar {
+    flex-wrap: wrap;
+    align-self: stretch;
+    align-items: stretch;
+    gap: 0 calc(var(--fks-u) * 1.5);
+  }
+  .fpg-nav__item {
+    display: flex;
+    align-items: center;
+    gap: var(--fks-u);
+    padding: calc(var(--fks-u) * 0.75) var(--fks-u);
+    border: 0 solid transparent;
+    border-radius: var(--radius);
+    font-size: calc(var(--font-size-base) * 0.875);
+    text-underline-offset: 0.25em;
+    outline: none;
+    transition-property: color, background-color, border-color, text-decoration-color;
+    transition-duration: 120ms;
+  }
+  .fpg-nav--bar .fpg-nav__item {
+    padding-inline: calc(var(--fks-u) * 0.5);
+    border-radius: 0;
+  }
+  .fpg-nav__icon {
+    inline-size: calc(var(--font-size-base) * 1.125);
+    block-size: calc(var(--font-size-base) * 1.125);
+    flex-shrink: 0;
+  }
+
+  /* ---------- The dashboard: the rail (sidebar group) beside a scrolling main ---------- */
+  .fpg-frame--dashboard {
+    /* The schema's fallbacks (ROLES[].fallback) stand in for a group role the scope does not define. */
+    --fpg-rail-fill: var(--sidebar, var(--background));
+    --fpg-rail-ink: var(--sidebar-foreground, var(--foreground));
+    --fpg-rail-accent: var(--sidebar-accent, var(--accent));
+    --fpg-rail-accent-ink: var(--sidebar-accent-foreground, var(--accent-foreground));
+    display: grid;
+    grid-template-columns: min(var(--sidebar-width, 16rem), 42%) minmax(0, 1fr);
+    block-size: 36rem;
+  }
+  [data-sidebar-menu="inverted"] .fpg-frame--dashboard {
+    --fpg-rail-fill: var(--sidebar-foreground, var(--foreground));
+    --fpg-rail-ink: var(--sidebar, var(--background));
+  }
+  [data-sidebar-menu-accent="bold"] .fpg-frame--dashboard {
+    --fpg-rail-accent: var(--sidebar-primary, var(--primary));
+    --fpg-rail-accent-ink: var(--sidebar-primary-foreground, var(--primary-foreground));
+  }
+  /* The rail: its fill and text, and inside it the canvas, text and accent roles are the rail's own. */
+  .fpg-rail {
+    --background: var(--fpg-rail-fill);
+    --foreground: var(--fpg-rail-ink);
+    --sidebar: var(--fpg-rail-fill);
+    --sidebar-foreground: var(--fpg-rail-ink);
+    --sidebar-accent: var(--fpg-rail-accent);
+    --sidebar-accent-foreground: var(--fpg-rail-accent-ink);
+    --ring: var(--sidebar-ring, var(--fpg-ring));
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 2);
+    min-width: 0;
+    padding: calc(var(--fks-u) * 2) calc(var(--fks-u) * 1.25);
+    border-right: var(--bw-thin) solid var(--sidebar-border, var(--border));
+    background-color: var(--fpg-rail-fill);
+    color: var(--fpg-rail-ink);
+  }
+  [data-sidebar-menu="translucent"] .fpg-rail {
+    background-color: color-mix(in oklch, var(--fpg-rail-fill) 72%, transparent);
+  }
+  .fpg-rail__brand {
+    min-width: 0;
+    padding: 0 var(--fks-u);
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fpg-rail__foot {
+    margin-top: auto;
+    padding: 0 var(--fks-u);
+    font-size: calc(var(--font-size-base) * 0.75);
+  }
+  .fpg-dash {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 2);
+    padding: calc(var(--fks-u) * 2);
+  }
+  /* A stat row: label, value, change, wrapping instead of squeezing (foundry-9nm: "Visitors12,480"). In a narrow card
+     the label takes its own line and the value and change sit under it; in a wider one the label shares the line,
+     never shrinking under its text, and whatever no longer fits wraps under it, so nothing runs into anything. The
+     list is its own container: the card's width, not the window's, decides. */
+  .fpg-stats {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fks-u);
+  }
+  .fpg-stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(var(--fks-u) * 0.25) calc(var(--fks-u) * 1.5);
+  }
+  .fpg-stat__label {
+    flex: 1 0 100%;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.875);
+    white-space: nowrap;
+  }
+  @container (min-width: 17em) {
+    .fpg-stat__label {
+      flex-basis: auto;
+    }
+  }
+  .fpg-stat__value {
+    flex: none;
+  }
+  .fpg-stat__delta {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .fpg-stat__value {
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fpg-stat__delta {
+    min-inline-size: 3.5em;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.75);
+    text-align: end;
+  }
+
+  /* ---------- The article: a site header with the section nav, then the story ---------- */
+  .fpg-frame--article .fpg-scroll {
+    block-size: 28rem;
+  }
+  .fpg-header--site {
+    padding-block: calc(var(--fks-u) * 0.5) 0;
+  }
+  .fpg-masthead {
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio));
+  }
+  .fpg-article {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+    max-inline-size: 68ch;
+    margin-inline: auto;
+    padding: calc(var(--fks-u) * 3) calc(var(--fks-u) * 2.5) calc(var(--fks-u) * 4);
+  }
+  .fpg-kicker {
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.75);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .fpg-h1,
+  .fpg-h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-synthesis: none;
+  }
+  .fpg-h1 {
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio) * var(--type-ratio));
+    line-height: 1.1;
+  }
+  .fpg-h2 {
+    margin-top: var(--fks-u);
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio));
+    line-height: 1.2;
+  }
+  .fpg-dek {
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * var(--type-ratio));
+    line-height: 1.4;
+  }
+  .fpg-byline {
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+  .fpg-p {
+    font-size: var(--font-size-base);
+    line-height: 1.65;
+  }
+  /* The pull quote: K2's Blockquote (its rule, italic and size are the component's, families.css); the article
+     sets only its spacing. */
+  .fpg-quote {
+    margin: var(--fks-u) 0;
+    padding: calc(var(--fks-u) * 0.5) 0 calc(var(--fks-u) * 0.5) calc(var(--fks-u) * 2);
+  }
+
+  /* ---------- Auth, pricing, empty: the page header, then the page (foundry-657) ---------- */
+  .fpg-frame--auth,
+  .fpg-frame--empty {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 26rem;
+    background-color: var(--muted);
+  }
+  .fpg-frame--empty {
+    background-color: var(--background);
+  }
+  .fpg-center {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--fks-u) * 3) calc(var(--fks-u) * 2);
+  }
+  .fpg-auth {
+    inline-size: min(100%, 22rem);
+  }
+  .fpg-auth__fields {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fpg-auth__actions {
+    flex-direction: column;
+    gap: var(--fks-u);
+  }
+  .fpg-empty {
+    padding: calc(var(--fks-u) * 2);
+  }
+  .fpg-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--fks-u);
+  }
+  .fpg-pricing {
+    padding: calc(var(--fks-u) * 2.5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fpg-plan__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fks-u);
+  }
+  .fpg-plan__body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 1.5);
+  }
+  .fpg-plan__price {
+    font-family: var(--font-heading);
+    font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio) * var(--type-ratio));
+    font-weight: 600;
+    font-synthesis: none;
+    line-height: 1;
+  }
+  .fpg-plan__per {
+    color: var(--muted-foreground);
+    font-family: var(--font-body);
+    font-size: calc(var(--font-size-base) * 0.875);
+    font-weight: 400;
+  }
+  .fpg-plan__features {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fks-u) * 0.75);
+    font-size: calc(var(--font-size-base) * 0.875);
+  }
+  .fpg-plan__features li {
+    display: flex;
+    align-items: center;
+    gap: var(--fks-u);
+  }
+  .fpg-plan__check {
+    inline-size: calc(var(--font-size-base) * 1);
+    block-size: calc(var(--font-size-base) * 1);
+    flex-shrink: 0;
+  }
+
+  /* ---------- A page in a narrow window (foundry-9nm) ----------
+     Under 26em (about 416px at a 16px base: the pane with a drawer open at 1440) a page reflows the way a phone
+     layout does instead of squeezing the wide one. The dashboard's rail becomes a band across the top (brand, then
+     its nav items in a wrapping row, then the plan line), so the main column gets the full width; the article's
+     masthead and headline step down one type step. Every role, token and variant reads as before. */
+  @container fpg-page (max-width: 26em) {
+    .fpg-frame--dashboard {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      block-size: 44rem;
+    }
+    .fpg-rail {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--fks-u) calc(var(--fks-u) * 1.5);
+      padding: calc(var(--fks-u) * 1.25);
+      border-right: 0;
+      border-bottom: var(--bw-thin) solid var(--sidebar-border, var(--border));
+    }
+    .fpg-rail__brand,
+    .fpg-rail__foot {
+      flex-basis: 100%;
+      margin-top: 0;
+    }
+    .fpg-nav--rail {
+      flex-direction: row;
+      flex-wrap: wrap;
+      flex-basis: 100%;
+    }
+    .fpg-header {
+      padding-inline: calc(var(--fks-u) * 1.25);
+    }
+    .fpg-dash {
+      padding: calc(var(--fks-u) * 1.25);
+    }
+    .fpg-masthead {
+      font-size: calc(var(--font-size-base) * var(--type-ratio));
+    }
+    .fpg-h1 {
+      font-size: calc(var(--font-size-base) * var(--type-ratio) * var(--type-ratio));
+    }
+    .fpg-article {
+      padding-inline: calc(var(--fks-u) * 1.5);
+    }
+    .fpg-frame--auth,
+    .fpg-frame--empty {
+      padding-inline: var(--fks-u);
+    }
+  }
+}

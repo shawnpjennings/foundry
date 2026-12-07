@@ -1,0 +1,107 @@
+/*
+ * Placeholder preview panes for the static chrome render (G1). Not chrome: every selector here
+ * targets [data-foundry-theme] and reads the theme's own variables (--background, --primary, …),
+ * which the pane element declares from placeholder.ts. The kitchen sink (K3) replaces this file.
+ * No selector here may name the chrome root, or the chrome CSS scan would count it as chrome.
+ */
+[data-foundry-theme].fpp {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-foundry-theme] .fpp-eyebrow {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 500;
+}
+[data-foundry-theme] .fpp-h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+[data-foundry-theme] .fpp-p {
+  margin: 0;
+  color: var(--dim);
+}
+[data-foundry-theme] .fpp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-foundry-theme] .fpp-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+[data-foundry-theme] .fpp-btn--primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-foundry-theme] .fpp-btn--secondary {
+  background: var(--muted);
+  color: var(--foreground);
+}
+[data-foundry-theme] .fpp-btn--outline {
+  border-color: var(--border);
+  color: var(--foreground);
+}
+[data-foundry-theme] .fpp-field {
+  display: grid;
+  gap: 6px;
+}
+[data-foundry-theme] .fpp-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+[data-foundry-theme] .fpp-input {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--input);
+  color: var(--dim);
+}
+[data-foundry-theme] .fpp-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+[data-foundry-theme] .fpp-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+[data-foundry-theme] .fpp-bar {
+  height: 8px;
+  background: var(--muted);
+}
+[data-foundry-theme] .fpp-bar--short {
+  width: 60%;
+}
+[data-foundry-theme] .fpp-note {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--dim);
+  font-size: 12px;
+}

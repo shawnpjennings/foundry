@@ -1,0 +1,208 @@
+/*
+ * @foundry/catalog — the catalog stylesheet (K1, foundry-7dg). Tailwind v4 entry for the shadcn CLI
+ * (components.json → tailwind.css) and for the studio (@tailwindcss/vite).
+ *
+ * How the look is split:
+ *  - Geometry (flex, gap, padding, heights) stays in the components' Tailwind classes. Spacing, type
+ *    sizes and radii are bridged below to the bundle's tokens, so they follow the theme too.
+ *  - Appearance lives in CSS that reads only the theme's custom properties:
+ *      families.css         — each family's resting look       (@layer components)
+ *      INTERACTION_TABLES   — per-variant, per-state behaviour, generated at runtime from
+ *                             @foundry/engine by lib/interaction-css.ts (unlayered: it beats every
+ *                             layered rule, so no utility can silently override a table cell).
+ *  - Nothing here reaches outside [data-foundry-theme]: no preflight on the page, no :root colours.
+ *    The editor chrome is never themed by the theme being edited, and vice versa (DESIGN.md).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./families.css";
+
+@source "../";
+
+/* Dark utilities follow the pane, never the OS: `dark:` applies inside the dark preview pane only. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/* No stock palette: a component can only name a role (bg-primary), never a hue (bg-red-500). */
+@theme {
+  --color-*: initial;
+}
+
+/* The bridge: Tailwind theme keys → the bundle's variables, resolved at each element (inline). */
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-foreground: var(--foreground);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-dim: var(--dim);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-muted: var(--info-muted);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-border: var(--header-border);
+  --color-code-background: var(--code-background);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-comment: var(--code-comment);
+  --color-code-function: var(--code-function);
+  --color-code-number: var(--code-number);
+
+  /* Spacing: Tailwind's 4px step is half the bundle's base unit, times density (8px × 1 → 4px). */
+  --spacing: calc(var(--spacing-base) * var(--density) / 2);
+
+  /* Radii: shadcn's ladder around the one radius token. */
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Type sizes: Tailwind's stock proportions of the bundle's base size (16px → the stock rem sizes). */
+  --text-xs: calc(var(--font-size-base) * 0.75);
+  --text-sm: calc(var(--font-size-base) * 0.875);
+  --text-base: var(--font-size-base);
+  --text-lg: calc(var(--font-size-base) * 1.125);
+  --text-xl: calc(var(--font-size-base) * 1.25);
+  --text-2xl: calc(var(--font-size-base) * 1.5);
+
+  --font-sans: var(--font-body);
+  /* The bundle's own font tokens, under their own names, so an installed item's `font-heading` and
+     `font-mono` read the theme (K4: registry items use both). Inline: the utility writes
+     var(--font-heading) / var(--font-mono), which each theme scope defines. */
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+}
+
+/*
+ * Base, scoped: Tailwind's preflight, applied only inside a theme scope. Zero specificity (:where) and
+ * in the base layer, so every component rule wins over it.
+ */
+@layer base {
+  :where([data-foundry-theme]),
+  :where([data-foundry-theme]) *,
+  :where([data-foundry-theme]) ::before,
+  :where([data-foundry-theme]) ::after,
+  :where([data-foundry-theme]) ::backdrop,
+  :where([data-foundry-theme]) ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    border-color: var(--border);
+  }
+
+  :where([data-foundry-theme]) {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-foundry-theme]) :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where([data-foundry-theme]) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where([data-foundry-theme]) :where(b, strong) {
+    font-weight: bolder;
+  }
+  :where([data-foundry-theme]) :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+    font-size: 1em;
+  }
+  :where([data-foundry-theme]) :where(ol, ul, menu) {
+    list-style: none;
+  }
+  /* Tables (K2): Tailwind's preflight collapses borders, so a row's `border-b` draws and cells sit flush. */
+  :where([data-foundry-theme]) :where(table) {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :where([data-foundry-theme]) :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+  :where([data-foundry-theme]) :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  :where([data-foundry-theme]) :where(button, input, select, optgroup, textarea),
+  :where([data-foundry-theme]) ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where([data-foundry-theme]) ::placeholder {
+    opacity: 1;
+    color: var(--dim);
+  }
+  :where([data-foundry-theme]) :where(textarea) {
+    resize: vertical;
+  }
+  :where([data-foundry-theme]) :where(button, input:where([type="button"], [type="reset"], [type="submit"])),
+  :where([data-foundry-theme]) ::file-selector-button {
+    appearance: button;
+  }
+  :where([data-foundry-theme]) :where([hidden]:where(:not([hidden="until-found"]))) {
+    display: none !important;
+  }
+}

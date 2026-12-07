@@ -1,0 +1,2000 @@
+/*
+ * Foundry chrome — Chalk (root DESIGN.md): the Chalk skin in dark, RawBlock in light, black and
+ * white only, with orange and saffron kept as flags. Chosen at C2 (2026-09-29).
+ * G1 (foundry-64q) static render; U1 (foundry-qmm) extends it for the live studio (packages/editor/src/studio).
+ *
+ * Rules of the file:
+ *  - The only literal colours are the palette declarations in the first block, as --fc-* custom
+ *    properties on .foundry-chrome. Every other declaration reads a --fc-* variable.
+ *  - Every --fc-* name is declared on .foundry-chrome itself (surfaces may override, never introduce).
+ *  - Two line weights (DESIGN.md § Elevation): a soft 1px hairline (--fc-line-soft) for structure
+ *    (pane edges, dividers, rows, the code frame, footer separators) and a strong 2px line (--fc-line)
+ *    only on controls (buttons, fields, segmented, tabs, selected items), the focus ring and the
+ *    header's bottom edge. Pressed is 4px. Flags keep their 2px black edge.
+ *  - State is shown by inversion (--fc-ink <-> --fc-ground), never by a new colour. Hover inverts,
+ *    selected is an inverted fill that keeps its 2px line, pressed is the rest colours with a 4px line.
+ *  - 0px radius everywhere; no box-shadow except the :focus-visible double ring.
+ *  - Nothing here may style [data-foundry-theme] (the preview) — see preview-placeholder.css. Rules that
+ *    would reach into it through inheritance or the universal selector (:focus-visible, ::selection)
+ *    exclude it explicitly.
+ */
+
+/* ---------- Palette and roles ---------- */
+.foundry-chrome {
+  /* Palette (DESIGN.md § Colors): black and white, RawBlock's sunken field, the two soft hairline
+     greys, Chalk's muted text, the two flag colours and the backdrop gray. */
+  --fc-black: #000000;
+  --fc-white: #ffffff;
+  --fc-sunken: #f0f0f0; /* light-mode field fill */
+  --fc-mist: #d4d4d4; /* light-mode soft line: 1px structure only, never text */
+  --fc-charcoal: #3a3a3a; /* dark-mode soft line (and on the black bands): 1px structure only */
+  --fc-silver: #b0b0b0; /* dark-mode muted text */
+  --fc-orange: #d0571f; /* unsaved flag, black text only */
+  --fc-saffron: #e9a125; /* warning flags, black text only */
+  --fc-gray: #808080; /* default preview backdrop */
+
+  /* Roles, light chrome = RawBlock (DESIGN.md front matter keys). */
+  --fc-background: var(--fc-white);
+  --fc-foreground: var(--fc-black);
+  --fc-panel: var(--fc-white);
+  --fc-on-panel: var(--fc-black);
+  --fc-border: var(--fc-black);
+  --fc-line-soft: var(--fc-mist);
+  --fc-muted: var(--fc-black);
+  --fc-field: var(--fc-sunken);
+  --fc-primary: var(--fc-black);
+  --fc-on-primary: var(--fc-white);
+  --fc-rail: var(--fc-black);
+  --fc-on-rail: var(--fc-white);
+  --fc-focus: var(--fc-black);
+  --fc-dirty: var(--fc-orange);
+  --fc-on-dirty: var(--fc-black);
+  --fc-warning: var(--fc-saffron);
+  --fc-on-warning: var(--fc-black);
+  --fc-flag-edge: var(--fc-black);
+  --fc-code: var(--fc-black);
+  --fc-on-code: var(--fc-white);
+  --fc-on-code-muted: var(--fc-silver);
+  --fc-backdrop: var(--fc-gray);
+  --fc-on-backdrop: var(--fc-black);
+
+  /* Surface context: what the local ground, ink and strong line are. Header, rail and panels
+     override these; hover and selected invert ink and ground locally. */
+  --fc-ground: var(--fc-background);
+  --fc-ink: var(--fc-foreground);
+  --fc-line: var(--fc-border);
+
+  /* Type (DESIGN.md § Typography). */
+  --fc-font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --fc-font-ui: "Work Sans", system-ui, sans-serif;
+  --fc-font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Shape and space (DESIGN.md § Shapes, front matter spacing). */
+  --fc-border-width: 2px; /* strong: controls, focus, the header's bottom edge */
+  --fc-hairline-width: 1px; /* soft: structure */
+  --fc-pressed-width: 4px;
+  --fc-radius: 0px;
+  --fc-space-xs: 4px;
+  --fc-space-sm: 8px;
+  --fc-space-md: 16px;
+  --fc-space-lg: 24px;
+  --fc-space-xl: 32px;
+  --fc-header-height: 56px;
+  --fc-footer-height: 36px;
+  --fc-rail-width: 72px; /* room for the rail's visible labels (foundry-h7r) */
+  --fc-controls-width: 320px;
+  --fc-drawer-width: 480px;
+  --fc-control-height: 32px;
+
+  /* A swatch shows a theme value as data: the studio sets this inline on each swatch (U2). */
+  --fc-swatch-fill: transparent;
+}
+
+/* Dark chrome = Chalk: canvas and panels black, white text, strong lines, focus and primary; dark
+   soft hairlines for structure and muted secondary text. Header and rail stay black. */
+.foundry-chrome[data-chrome="dark"] {
+  --fc-background: var(--fc-black);
+  --fc-foreground: var(--fc-white);
+  --fc-panel: var(--fc-black);
+  --fc-on-panel: var(--fc-white);
+  --fc-border: var(--fc-white);
+  --fc-line-soft: var(--fc-charcoal);
+  --fc-muted: var(--fc-silver);
+  --fc-field: var(--fc-black);
+  --fc-primary: var(--fc-white);
+  --fc-on-primary: var(--fc-black);
+  --fc-focus: var(--fc-white);
+}
+
+/* Backdrop behind the preview panes (white / black / mid-gray; gray by default). */
+.foundry-chrome[data-backdrop="white"] {
+  --fc-backdrop: var(--fc-white);
+  --fc-on-backdrop: var(--fc-black);
+}
+.foundry-chrome[data-backdrop="black"] {
+  --fc-backdrop: var(--fc-black);
+  --fc-on-backdrop: var(--fc-white);
+}
+
+/* ---------- Page reset (not chrome rules) ---------- */
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+#root {
+  height: 100%;
+}
+
+/* ---------- Frame ---------- */
+.foundry-chrome,
+.foundry-chrome *,
+.foundry-chrome *::before,
+.foundry-chrome *::after {
+  box-sizing: border-box;
+}
+
+.foundry-chrome {
+  display: grid;
+  grid-template-rows: var(--fc-header-height) minmax(0, 1fr) var(--fc-footer-height);
+  grid-template-columns: var(--fc-rail-width) var(--fc-controls-width) minmax(0, 1fr) var(--fc-drawer-width);
+  grid-template-areas:
+    "header header header header"
+    "rail controls well drawer"
+    "footer footer footer footer";
+  height: 100vh;
+  /* clip, not hidden: nothing can scroll the frame itself (a panel focused while it slides in once scrolled the
+     whole chrome sideways, foundry-d63). Positioned, so anything absolutely placed inside (visually hidden help,
+     a sliding column) is clipped by it and never makes the page itself scroll. */
+  position: relative;
+  overflow: clip;
+  background: var(--fc-background);
+  color: var(--fc-foreground);
+  color-scheme: light;
+  font-family: var(--fc-font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.foundry-chrome[data-chrome="dark"] {
+  color-scheme: dark;
+}
+.foundry-chrome[data-drawer="closed"] {
+  grid-template-columns: var(--fc-rail-width) var(--fc-controls-width) minmax(0, 1fr) 0;
+}
+.foundry-chrome[data-drawer="closed"] .fc-drawer {
+  display: none;
+}
+
+/* Selection and focus are the chrome's own; the preview panes keep their theme's. */
+.foundry-chrome :not([data-foundry-theme], [data-foundry-theme] *)::selection {
+  background: var(--fc-foreground);
+  color: var(--fc-background);
+}
+
+.foundry-chrome :focus-visible:not([data-foundry-theme], [data-foundry-theme] *) {
+  outline: none;
+  /* The one sanctioned shadow: 2px canvas, then 2px focus colour (DESIGN.md § Components, Focus). */
+  box-shadow: 0 0 0 2px var(--fc-background), 0 0 0 4px var(--fc-focus);
+}
+/* A landmark a skip link moved focus to (the preview, the controls): the ring sits just inside its edge, over its
+   content, where the panes beside it cannot cover it (foundry-clx). */
+.foundry-chrome .fc-well:focus-visible,
+.foundry-chrome .fc-controls:focus-visible {
+  box-shadow: none;
+  outline: var(--fc-border-width) solid var(--fc-focus);
+  outline-offset: calc(-1 * var(--fc-border-width));
+}
+
+/* ---------- Skip links (foundry-clx) ----------
+   The first two tab stops. Out of sight until focused; then a primary button at the top left, over the header. */
+.fc-skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 60;
+}
+.fc-skip__link {
+  position: absolute;
+  top: var(--fc-space-sm);
+  left: var(--fc-space-sm);
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px 20px;
+  border: var(--fc-border-width) solid var(--fc-on-rail);
+  background: var(--fc-on-rail);
+  color: var(--fc-rail);
+  font-family: var(--fc-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.fc-skip__link:focus,
+.fc-skip__link:focus-visible {
+  clip-path: none;
+  pointer-events: auto;
+}
+
+/* ---------- Type roles ---------- */
+.fc-wordmark-text {
+  font-family: var(--fc-font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.fc-panel-title {
+  margin: 0;
+  font-family: var(--fc-font-display);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.fc-overline {
+  font-family: var(--fc-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fc-label {
+  font-family: var(--fc-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fc-mono {
+  font-family: var(--fc-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------- Buttons ---------- */
+.fc-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fc-space-sm);
+  min-height: 40px;
+  margin: 0;
+  padding: 10px 20px;
+  border: var(--fc-border-width) solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  background: transparent;
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fc-btn svg {
+  flex: none;
+}
+/* Secondary: transparent with a 2px line; hover inverts it. */
+.fc-btn:hover,
+.fc-btn[data-force-state="hover"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+/* Pressed (momentary): the rest colours with a 4px line. Comes after hover, since a mouse press is
+   also a hover. */
+.fc-btn:active,
+.fc-btn[data-force-state="active"] {
+  border-width: var(--fc-pressed-width);
+  background: transparent;
+  color: var(--fc-ink);
+}
+/* Selected (a toggle that is on): the inverted fill, keeping its line. It holds through hover and
+   press (pressed keeps the 4px line from the rule above). */
+.fc-btn[aria-pressed="true"],
+.fc-btn[aria-selected="true"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+/* Primary: black fill, white text in light; white fill, black text in dark. Hover inverts it;
+   pressed is the rest colours with a 4px line. The line is the local line, so on the black header
+   band the light-mode Save keeps a visible white edge. */
+.fc-btn--primary {
+  background: var(--fc-primary);
+  border-color: var(--fc-line);
+  color: var(--fc-on-primary);
+}
+.fc-btn--primary:hover,
+.fc-btn--primary[data-force-state="hover"] {
+  background: var(--fc-on-primary);
+  color: var(--fc-primary);
+}
+.fc-btn--primary:active,
+.fc-btn--primary[data-force-state="active"] {
+  border-width: var(--fc-pressed-width);
+  background: var(--fc-primary);
+  color: var(--fc-on-primary);
+}
+.fc-btn--sm {
+  min-height: var(--fc-control-height);
+  padding: 5px 12px;
+}
+.fc-btn--icon {
+  min-height: var(--fc-control-height);
+  width: var(--fc-control-height);
+  padding: 0;
+}
+.fc-btn--quiet {
+  border-color: transparent;
+}
+/* Disabled: dimmed, and it does not answer hover or press (a bundle action that does not apply, an empty form). */
+.fc-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+.fc-btn:disabled:hover,
+.fc-btn:disabled:active {
+  border-width: var(--fc-border-width);
+  background: transparent;
+  color: var(--fc-ink);
+}
+.fc-btn--primary:disabled:hover,
+.fc-btn--primary:disabled:active {
+  background: var(--fc-primary);
+  color: var(--fc-on-primary);
+}
+/* A quiet button has no line at rest, so its press shows the 4px line in the local line colour. */
+.fc-btn--quiet:active,
+.fc-btn--quiet[data-force-state="active"] {
+  border-color: var(--fc-line);
+}
+
+/* Segmented choice (enum controls, mode select, backdrop). The strong lines around and between the
+   segments are the container's line colour showing through 2px gaps, so a row that wraps (four long
+   options in the 320px pane) keeps every edge. */
+.fc-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fc-border-width);
+  border: var(--fc-border-width) solid var(--fc-line);
+  background: var(--fc-line);
+}
+.fc-segmented > .fc-btn {
+  flex: 1 1 0;
+  min-width: max-content;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-width: 0;
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+}
+.fc-segmented > .fc-btn:hover,
+.fc-segmented > .fc-btn[data-force-state="hover"],
+.fc-segmented > .fc-btn[aria-pressed="true"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+/* Segments share their lines, so a press draws its 4px line inside the segment instead. */
+.fc-segmented > .fc-btn:active,
+.fc-segmented > .fc-btn[data-force-state="active"] {
+  outline: var(--fc-pressed-width) solid currentColor;
+  outline-offset: calc(-1 * var(--fc-pressed-width));
+}
+.fc-segmented > .fc-btn:not([aria-pressed="true"]):active,
+.fc-segmented > .fc-btn:not([aria-pressed="true"])[data-force-state="active"] {
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+}
+
+/* ---------- Badges and flags ---------- */
+/* Tier badges are labels, not controls: outlined with the soft hairline, never filled. */
+.fc-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 5px;
+  border: var(--fc-hairline-width) solid var(--fc-line-soft);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fc-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  /* A 2px black edge in both modes; on black grounds the orange (5.07:1) and saffron (9.59:1)
+     fills carry the flag. */
+  border: var(--fc-border-width) solid var(--fc-flag-edge);
+  font-family: var(--fc-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fc-flag--dirty {
+  background: var(--fc-dirty);
+  color: var(--fc-on-dirty);
+}
+.fc-flag--warning {
+  background: var(--fc-warning);
+  color: var(--fc-on-warning);
+}
+.fc-flag--sm {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+/* A flag you can act on (U6 contrast flags open the contrast panel): same fill and edge; hover and focus
+   underline the label (a flag keeps its colours, state is never a new colour). */
+.fc-flag--button {
+  appearance: none;
+  margin: 0;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+.fc-flag--button:hover,
+.fc-flag--button[data-force-state="hover"] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fc-flag--button:focus-visible {
+  outline: var(--fc-border-width) solid var(--fc-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Fields ---------- */
+.fc-input {
+  appearance: none;
+  min-width: 0;
+  height: var(--fc-control-height);
+  margin: 0;
+  padding: 0 8px;
+  border: var(--fc-border-width) solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  background: var(--fc-field);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.fc-swatch {
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--fc-control-height);
+  height: var(--fc-control-height);
+  padding: 0;
+  border: var(--fc-border-width) solid var(--fc-line);
+}
+.fc-swatch__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--fc-swatch-fill);
+}
+/* The native colour picker, invisible over the swatch: clicking the swatch opens it. */
+.fc-picker {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fc-radius);
+  opacity: 0;
+  cursor: pointer;
+}
+.fc-swatch:has(.fc-picker:focus-visible) {
+  box-shadow: 0 0 0 2px var(--fc-background), 0 0 0 4px var(--fc-focus);
+}
+/* The radius slider (U2 walk: drag radius): a 2px track and a square thumb in the local ink. */
+.fc-range {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--fc-control-height);
+}
+.fc-range > input {
+  appearance: none;
+  width: 100%;
+  height: var(--fc-control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: transparent;
+  cursor: pointer;
+}
+.fc-range > input::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 8px;
+  border: var(--fc-border-width) solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  background: transparent;
+}
+.fc-range > input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: var(--fc-ink);
+}
+.fc-range > input::-moz-range-track {
+  box-sizing: border-box;
+  height: 8px;
+  border: var(--fc-border-width) solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  background: transparent;
+}
+.fc-range > input::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: var(--fc-ink);
+}
+.fc-slider {
+  position: relative;
+  flex: 1 1 auto;
+  height: var(--fc-control-height);
+}
+.fc-slider__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 8px;
+  margin-top: -4px;
+  border: var(--fc-border-width) solid var(--fc-line);
+}
+.fc-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -8px;
+  background: var(--fc-ink);
+}
+
+/* ---------- Header band ----------
+   Black in both modes, white text. Its bottom edge is a strong line in the mode's border colour:
+   invisible against the white canvas in light, the white line that separates it from the black
+   canvas in dark. Inside the band, dividers are the dark hairline in both modes. */
+.fc-header {
+  grid-area: header;
+  --fc-ground: var(--fc-rail);
+  --fc-ink: var(--fc-on-rail);
+  --fc-line: var(--fc-on-rail);
+  --fc-line-soft: var(--fc-charcoal);
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-md);
+  min-width: 0;
+  padding: 0 var(--fc-space-md) 0 0;
+  background: var(--fc-rail);
+  color: var(--fc-on-rail);
+  border-bottom: var(--fc-border-width) solid var(--fc-border);
+}
+.fc-header .fc-btn {
+  min-height: 36px;
+  padding: 7px 16px;
+}
+.fc-header__group {
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+}
+/* The open bundle's actions (U5): quiet square icon buttons right of the switcher. */
+.fc-header .fc-btn--icon {
+  width: 36px;
+  padding: 0;
+}
+.fc-bundle-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: calc(-1 * var(--fc-space-sm));
+}
+/* Rename: the switcher becomes a field in the band's own colours. */
+.fc-header .fc-rename {
+  width: 260px;
+  height: 36px;
+  border-color: var(--fc-line);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+.fc-header__spacer {
+  flex: 1 1 auto;
+}
+.fc-header__divider {
+  align-self: center;
+  width: var(--fc-hairline-width);
+  height: 28px;
+  background: var(--fc-line-soft);
+}
+.fc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding-right: var(--fc-space-sm);
+}
+.fc-brand__mark {
+  display: grid;
+  place-items: center;
+  width: var(--fc-rail-width);
+  height: 100%;
+}
+.fc-brand__glyph {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--fc-on-rail);
+  color: var(--fc-rail);
+  font-family: var(--fc-font-display);
+  font-size: 18px;
+  line-height: 1;
+}
+.fc-switcher {
+  justify-content: space-between;
+  min-width: 220px;
+  max-width: 100%;
+  gap: var(--fc-space-md);
+  text-transform: none;
+  letter-spacing: 0;
+}
+/* A long bundle name gives way first (foundry-cw0): the name is cut with an ellipsis, its kind tag stays whole. */
+.fc-switcher__name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  max-width: 320px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fc-switcher__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc-switcher__kind {
+  flex: none;
+}
+/* Below 1200px (where the panes stack) the header tightens so the chrome toggle stays on screen with
+   the unsaved flag showing. */
+@media (max-width: 1199px) {
+  .fc-header {
+    gap: var(--fc-space-sm);
+  }
+  .fc-header .fc-btn {
+    padding: 7px 10px;
+  }
+  .fc-switcher {
+    min-width: 132px;
+  }
+  /* The F mark stays; the word goes, so nothing at the right edge is cut at 1024 (foundry-cw0). */
+  .fc-brand .fc-wordmark-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .fc-brand {
+    gap: 0;
+    padding-right: 0;
+  }
+}
+.fc-switcher__kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* The live switcher draws its kind label from data-kind, so the button's text stays the bundle's name. */
+.fc-switcher__kind[data-kind]::after {
+  content: attr(data-kind);
+}
+.fc-switcher-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.fc-header > .fc-bundle-actions,
+.fc-header > .fc-flag,
+.fc-header > .fc-header__group,
+.fc-header > .fc-btn,
+.fc-header > .fc-brand {
+  flex: none;
+}
+/* The switcher's list: a panel under the button, in the panels' colours (white in light, black in
+   dark), strong line, rows inverted on hover and when chosen. */
+.fc-menu {
+  --fc-ground: var(--fc-panel);
+  --fc-ink: var(--fc-on-panel);
+  --fc-line: var(--fc-border);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 100%;
+  padding: 0;
+  border: var(--fc-border-width) solid var(--fc-line);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+}
+.fc-menu__item {
+  appearance: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fc-space-md);
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fc-menu__item:hover,
+.fc-menu__item[data-force-state="hover"],
+.fc-menu__item[aria-selected="true"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-menu__kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fc-menu__list {
+  display: grid;
+}
+/* The bundle's own actions in the switcher's menu, by name (foundry-h7r), under a soft divider. */
+.fc-menu__group {
+  display: grid;
+  border-top: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-menu__heading {
+  margin: 0;
+  padding: 8px 14px 4px;
+  color: var(--fc-muted);
+}
+.fc-menu__action {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.fc-menu__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+.fc-menu__action:disabled:hover {
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+}
+
+/* ---------- Side rail ----------
+   Black in both modes. The inversion is local: the selected item is a white fill with a black
+   icon in light and dark alike (DESIGN.md § Components, Selected). */
+.fc-rail {
+  grid-area: rail;
+  --fc-ground: var(--fc-rail);
+  --fc-ink: var(--fc-on-rail);
+  --fc-line: var(--fc-on-rail);
+  --fc-line-soft: var(--fc-charcoal);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--fc-space-sm) 0;
+  background: var(--fc-rail);
+  color: var(--fc-on-rail);
+  border-right: var(--fc-border-width) solid var(--fc-border);
+}
+/* An icon over its visible label (foundry-h7r: every rail item says what it opens). */
+.fc-rail__item {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: transparent;
+  color: var(--fc-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.fc-rail__label {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--fc-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-rail__item:hover,
+.fc-rail__item[data-force-state="hover"],
+.fc-rail__item:active,
+.fc-rail__item[data-force-state="active"],
+.fc-rail__item[aria-current="true"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-rail__spacer {
+  flex: 1 1 auto;
+}
+
+/* ---------- Panels (controls, drawer) ---------- */
+.fc-controls,
+.fc-drawer {
+  --fc-ground: var(--fc-panel);
+  --fc-ink: var(--fc-on-panel);
+  --fc-line: var(--fc-border);
+  min-width: 0;
+  min-height: 0;
+  background: var(--fc-panel);
+  color: var(--fc-on-panel);
+  scrollbar-width: thin;
+  scrollbar-color: var(--fc-ink) var(--fc-ground);
+}
+.fc-controls {
+  grid-area: controls;
+  overflow-y: auto;
+  border-right: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-controls__top {
+  display: grid;
+  gap: var(--fc-space-sm);
+  padding: var(--fc-space-md);
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-controls__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fc-space-sm);
+}
+
+/* The controls search (foundry-h7r): a labelled field at the top of the pane, its status line and the places it
+   found (panels, actions, preview sections) as small buttons. */
+.fc-search {
+  display: grid;
+  gap: 6px;
+  padding: var(--fc-space-md) var(--fc-space-md) var(--fc-space-sm);
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.fc-search__icon {
+  position: absolute;
+  left: 9px;
+  pointer-events: none;
+}
+.fc-search__input {
+  flex: 1 1 auto;
+  padding-left: 32px;
+  font-family: var(--fc-font-ui);
+  font-size: 13px;
+}
+.fc-search__input::placeholder {
+  color: var(--fc-muted);
+  opacity: 0.75;
+}
+.fc-search__status {
+  margin: 0;
+  color: var(--fc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.fc-search__status:empty {
+  display: none;
+}
+.fc-search__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-search__place {
+  white-space: normal;
+  text-align: left;
+}
+/* A text button (Show in preview, the preview's section links): no line at rest, inverted on hover like every
+   chrome control, the focus ring when focused. */
+.fc-linkbtn {
+  appearance: none;
+  margin: 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: transparent;
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fc-linkbtn:hover,
+.fc-linkbtn[data-force-state="hover"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-linkbtn:active,
+.fc-linkbtn[data-force-state="active"] {
+  outline: var(--fc-border-width) solid var(--fc-ink);
+}
+/* "Show in preview: Pages" at the top of an open section. */
+.fc-section__show {
+  margin: 0;
+  padding: 0 var(--fc-space-md) 2px 30px;
+}
+
+/* Section dividers are structure: the soft hairline. */
+.fc-section {
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-section__heading {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font: inherit;
+}
+.fc-section__heading > .fc-section__head {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* A contrast flag on the section's heading row, outside the toggle (it is its own button). */
+.fc-section__flag {
+  display: inline-flex;
+  flex: none;
+  padding-right: var(--fc-space-md);
+}
+.fc-section__flag:empty {
+  display: none;
+}
+.fc-section__head {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 10px var(--fc-space-md);
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: transparent;
+  color: var(--fc-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Hover inverts the row; secondary text inside it takes the inverted ink too. */
+.fc-section__head:hover,
+.fc-section__head[data-force-state="hover"] {
+  --fc-muted: var(--fc-ground);
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-section__chevron {
+  flex: none;
+  transform: rotate(-90deg);
+}
+.fc-section[data-open="true"] .fc-section__chevron {
+  transform: none;
+}
+.fc-section__title {
+  flex: 1 1 auto;
+}
+.fc-section__count {
+  color: var(--fc-muted);
+  font-family: var(--fc-font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+.fc-section__body {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 var(--fc-space-sm);
+}
+.fc-section[data-open="false"] .fc-section__body {
+  display: none;
+}
+
+.fc-control {
+  position: relative; /* keeps a field's visually hidden help beside it, inside the scrolling pane */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: var(--fc-space-xs);
+  column-gap: var(--fc-space-sm);
+  padding: 6px var(--fc-space-md);
+}
+.fc-control__label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fc-space-sm);
+  min-width: 0;
+}
+/* The live row's head (foundry-f0a): label and key on the left, flags and the tier badge on the right. Nothing is
+   ever drawn over the key: when the two sides do not fit on one line the right side moves to its own line,
+   right-aligned; when the label and key alone do not fit, the key moves under the label. A label never breaks
+   inside itself. */
+.fc-control__head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--fc-space-sm);
+  row-gap: var(--fc-space-xs);
+  min-width: 0;
+}
+/* Sized from the label alone (flex-basis 0, at least its min-content), so the key wraps under the label before the
+   badge leaves the first line; a long flag still moves the right side down. */
+.fc-control__head > .fc-control__label {
+  flex: 1 1 0;
+  min-width: min-content;
+  flex-wrap: wrap;
+  column-gap: var(--fc-space-sm);
+  row-gap: 2px;
+}
+.fc-control__name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-control__head > .fc-control__label > .fc-control__key {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fc-control__head > .fc-control__meta {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+  margin-left: auto;
+}
+/* A flag that says what its number is can be long ("2.84:1 on Warning Surface"): inside a row it wraps on its own
+   lines rather than run under the badge. */
+.fc-control__meta > .fc-flag {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 20px;
+  padding-block: 3px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+/* Token names are secondary text: muted in dark, black in light. */
+.fc-control__key {
+  color: var(--fc-muted);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.fc-control__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fc-control__body {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  min-width: 0;
+}
+.fc-control__body > .fc-input {
+  flex: 1 1 auto;
+}
+.fc-control__body > .fc-input--short {
+  flex: 0 0 72px;
+  text-align: right;
+}
+.fc-control__body > .fc-control__segmented {
+  flex: 1 1 auto;
+}
+/* The oklch field sits under the swatch and hex (U2 AC 10: picker, hex and oklch agree). */
+.fc-control__sub {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  min-width: 0;
+}
+.fc-control__unit {
+  flex: 0 0 var(--fc-control-height);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  text-align: center;
+}
+.fc-control__sub > .fc-input {
+  flex: 1 1 auto;
+  height: 26px;
+  font-size: 12px;
+}
+.fc-control__hint {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--fc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.fc-control__stack {
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+/* A group of controls inside a section (Surfaces, Text, … Settings). */
+.fc-group {
+  display: grid;
+  gap: 2px;
+}
+.fc-group + .fc-group {
+  margin-top: var(--fc-space-xs);
+  padding-top: var(--fc-space-xs);
+  border-top: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-group__title {
+  margin: 0;
+  padding: 6px var(--fc-space-md) 0;
+  color: var(--fc-muted);
+}
+.fc-section__empty,
+.fc-controls__opening {
+  margin: 0;
+  padding: var(--fc-space-xs) var(--fc-space-md) var(--fc-space-sm);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.fc-controls__opening {
+  padding-top: var(--fc-space-md);
+}
+
+/* ---------- Preview well ---------- */
+.fc-well {
+  grid-area: well;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--fc-background);
+  color: var(--fc-foreground);
+}
+/* The title, then the view switch (kitchen sink · Registries) and the backdrop switch; when a drawer narrows the well
+   the switches wrap under the title rather than cut it. */
+.fc-well__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fc-space-xs) var(--fc-space-md);
+  flex: none;
+  min-height: 48px;
+  padding: 6px var(--fc-space-md);
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-well__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* A long bundle name (an import preview's) is cut, never pushed onto a second line or into the switch. */
+.fc-well__title > .fc-overline {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-well__bar > .fc-segmented {
+  flex: none;
+}
+/* The preview's sections (foundry-h7r, foundry-clx): one link each under the bar; it wraps when a drawer narrows the well. */
+.fc-well__sections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--fc-space-xs);
+  flex: none;
+  padding: 6px var(--fc-space-md) 6px calc(var(--fc-space-md) - 6px);
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-well__sections-label {
+  padding: 0 6px;
+  color: var(--fc-muted);
+}
+.fc-well__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--fc-space-lg);
+  padding: var(--fc-space-lg);
+  background: var(--fc-backdrop);
+  color: var(--fc-on-backdrop);
+}
+.fc-well__pane {
+  display: grid;
+  align-content: start;
+  gap: var(--fc-space-sm);
+  min-width: 0;
+}
+.fc-well__caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 20px;
+  margin: 0;
+}
+/* Which pane an edit reaches: an outlined label, like a tier badge, in the backdrop's ink. */
+.fc-well__editing {
+  padding: 1px 6px;
+  border: var(--fc-hairline-width) solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fc-well__opening {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* The bad-?bundle notice: a saffron flag and a sentence, dismissible (U1 AC 9). */
+.fc-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 8px var(--fc-space-sm) 8px var(--fc-space-md);
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+  background: var(--fc-background);
+  color: var(--fc-foreground);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fc-notice__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* The chip's edge follows the button's text, so each chip stays outlined when its segment is
+   selected (inverted) as well as at rest. */
+.fc-swatch-chip {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: var(--fc-border-width) solid currentColor;
+}
+.fc-swatch-chip--white {
+  background: var(--fc-white);
+}
+.fc-swatch-chip--black {
+  background: var(--fc-black);
+}
+.fc-swatch-chip--gray {
+  background: var(--fc-gray);
+}
+.fc-backdrop-switch > .fc-btn {
+  gap: 6px;
+}
+@media (max-width: 1199px) {
+  .fc-well__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Get Code drawer ---------- */
+.fc-drawer {
+  grid-area: drawer;
+  display: flex;
+  flex-direction: column;
+  border-left: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+/* The column slides in from the right when it opens from closed (W-U1); a panel taking over from another one
+   (Get Code → Import) appears in place, with no second slide (foundry-d63). The slide starts once the narrowed
+   preview has been laid out and painted (ChromeShell sets data-enter="run" two frames after mount): started at
+   mount, most of it ran during that long first frame and the panel arrived in a jump. */
+.fc-drawer[data-enter] {
+  transform: translateX(100%);
+}
+.fc-drawer[data-enter="run"] {
+  transform: none;
+  transition: transform 200ms ease-out;
+}
+/* Below 1200px the drawer lies over the well's right side instead of taking a column, so the preview
+   keeps its width while the code is open. */
+@media (max-width: 1199px) {
+  .foundry-chrome[data-drawer="open"] {
+    grid-template-columns: var(--fc-rail-width) var(--fc-controls-width) minmax(0, 1fr) 0;
+  }
+  .fc-drawer {
+    grid-area: 2 / 3 / 3 / 5;
+    justify-self: end;
+    z-index: 20;
+    width: min(var(--fc-drawer-width), 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-drawer[data-enter] {
+    transform: none;
+    transition: none;
+  }
+}
+.fc-drawer__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.fc-drawer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  flex: none;
+  min-height: 48px;
+  padding: 0 var(--fc-space-sm) 0 var(--fc-space-md);
+}
+.fc-drawer__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+/* Tabs are a control: strong lines around and between them (drawn by the gaps). */
+.fc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  gap: var(--fc-border-width);
+  background: var(--fc-line);
+  border-top: var(--fc-border-width) solid var(--fc-line);
+  border-bottom: var(--fc-border-width) solid var(--fc-line);
+}
+.fc-tab {
+  appearance: none;
+  flex: 1 0 calc(25% - var(--fc-border-width));
+  margin: 0;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: var(--fc-radius);
+  background: var(--fc-ground);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fc-tab:hover,
+.fc-tab[data-force-state="hover"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-tab[aria-selected="true"] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-space-sm);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--fc-space-md);
+}
+.fc-drawer__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fc-space-sm);
+}
+.fc-code {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 12px 0;
+  border: var(--fc-hairline-width) solid var(--fc-line-soft);
+  background: var(--fc-code);
+  color: var(--fc-on-code);
+  font-family: var(--fc-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fc-on-code) var(--fc-code);
+}
+.fc-code__line {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding-right: var(--fc-space-md);
+  white-space: pre;
+}
+/* Line numbers are secondary text on the black code block (both modes): muted, 9.68:1. */
+.fc-code__num {
+  padding-right: 12px;
+  color: var(--fc-on-code-muted);
+  text-align: right;
+  user-select: none;
+}
+.fc-code__key {
+  font-weight: 700;
+}
+/* The live code view (U4): the line numbers are a gutter beside the text, not inside it, so the text
+   element holds exactly the file (what Copy writes, what a selection takes). The gutter stays put while
+   long lines scroll sideways. */
+.fc-code--live {
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+}
+.fc-code__gutter,
+.fc-code__text {
+  margin: 0;
+  padding: 12px 0;
+  font: inherit;
+  white-space: pre;
+}
+.fc-code__gutter {
+  position: sticky;
+  left: 0;
+  flex: none;
+  min-width: 40px;
+  padding-right: 12px;
+  padding-left: 8px;
+  background: var(--fc-code);
+  color: var(--fc-on-code-muted);
+  text-align: right;
+  user-select: none;
+}
+.fc-code__text {
+  flex: 1 0 auto;
+  padding-right: var(--fc-space-md);
+  color: var(--fc-on-code);
+}
+.fc-drawer__path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-drawer__pick {
+  appearance: auto; /* keep the native menu arrow on this one select */
+  flex: none;
+  max-width: 55%;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+/* Dark is unset (U4 AC 6): a saffron flag and the sentence, above the file on every tab. */
+.fc-drawer__unset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--fc-space-sm);
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fc-drawer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fc-space-sm);
+  flex: none;
+  padding: var(--fc-space-md);
+  border-top: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+
+/* ---------- Import sheet (U3): the drawer's column, non-modal, beside a live preview ---------- */
+.fc-import {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.fc-import__title:focus {
+  outline: none;
+}
+.fc-import__sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-import__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-space-md);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--fc-space-md);
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* The drop zone is a control you can act on: a strong line, dashed to read as a target. */
+.fc-import__drop {
+  display: grid;
+  justify-items: start;
+  gap: var(--fc-space-sm);
+  padding: var(--fc-space-md);
+  border: var(--fc-border-width) dashed var(--fc-line);
+}
+.fc-import__drop[data-over] {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+.fc-import__drop-text,
+.fc-import__lede,
+.fc-import__hint,
+.fc-import__none,
+.fc-import__error-lede {
+  margin: 0;
+}
+.fc-import__hint,
+.fc-import__none,
+.fc-import__note {
+  color: var(--fc-muted);
+}
+.fc-import__paste {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 200px;
+  height: auto;
+  padding: 8px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.fc-import__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--fc-space-sm);
+  padding: var(--fc-space-sm) var(--fc-space-md);
+  border: var(--fc-border-width) solid var(--fc-line);
+}
+.fc-import__counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  border: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-import__count {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border-right: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-import__count:last-child {
+  border-right: 0;
+}
+.fc-import__count dt {
+  font-size: 10px;
+}
+.fc-import__count dd {
+  margin: 0;
+  font-size: 16px;
+}
+.fc-import__section {
+  display: grid;
+  gap: 6px;
+}
+.fc-import__section > h3 {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-import__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-import__list--rows {
+  gap: var(--fc-space-sm);
+}
+.fc-import__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--fc-space-sm);
+  row-gap: 6px;
+}
+.fc-import__what {
+  display: grid;
+  min-width: 0;
+}
+.fc-import__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fc-import__remap {
+  appearance: auto; /* keep the native menu arrow */
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.fc-import__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fc-space-sm);
+}
+.fc-import__warning > .fc-flag {
+  flex: none;
+}
+.fc-import__mapped > summary {
+  cursor: pointer;
+  padding-bottom: 4px;
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-import__mapping {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+/* A file dragged over Import in the header: the button reads as the target (inverted, like hover). */
+.fc-btn.fc-drop-over {
+  background: var(--fc-ink);
+  color: var(--fc-ground);
+}
+
+/* ---------- Contrast panel (U6): the drawer's column, like the import sheet ---------- */
+.fc-contrast__summary {
+  display: grid;
+  gap: var(--fc-space-sm);
+}
+.fc-contrast__count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fc-space-sm);
+  margin: 0;
+  font-weight: 700;
+}
+.fc-contrast__num {
+  font-family: var(--fc-font-display);
+  font-size: 32px;
+  line-height: 1;
+}
+.fc-contrast__sub {
+  display: block;
+  color: var(--fc-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.fc-contrast__failing {
+  font-weight: 700;
+}
+.fc-contrast__rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* One pair per row: mode · pair · ratio · threshold · verdict. Rows are structure: soft hairlines. */
+.fc-contrast__row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 44px 44px 48px;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  padding: 6px 0;
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-contrast__row[data-focus] {
+  outline: var(--fc-border-width) solid var(--fc-line);
+  outline-offset: 2px;
+}
+.fc-contrast__pair {
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  min-width: 0;
+}
+/* The pair as painted: theme data inside [data-foundry-theme], framed like a swatch. */
+.fc-contrast__sample {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  border: var(--fc-hairline-width) solid var(--fc-line-soft);
+  font-family: var(--fc-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.fc-contrast__what {
+  display: grid;
+  min-width: 0;
+}
+.fc-contrast__state {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fc-contrast__goto {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.fc-contrast__goto:hover {
+  text-decoration: underline;
+}
+.fc-contrast__values {
+  color: var(--fc-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.fc-contrast__ratio,
+.fc-contrast__threshold {
+  text-align: right;
+}
+.fc-contrast__verdict {
+  justify-self: end;
+}
+
+/* ---------- Rules panel (U7) ---------- */
+.fc-rules__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-rule {
+  display: grid;
+  grid-template-columns: auto 20px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--fc-space-sm);
+  padding: 10px 0;
+  border-bottom: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-rule__badge {
+  display: inline-flex;
+  padding-top: 1px;
+}
+.fc-rule__num {
+  padding-top: 3px;
+  color: var(--fc-muted);
+  text-align: right;
+}
+.fc-rule__text {
+  min-width: 0;
+  padding-top: 2px;
+  overflow-wrap: anywhere;
+}
+.fc-rule__code {
+  font-family: var(--fc-font-mono);
+  font-size: 12px;
+}
+.fc-rule__actions {
+  display: inline-flex;
+  gap: 2px;
+}
+/* Editing a rule: a field that wraps and grows, so the whole rule shows from its first letter (foundry-ie4). */
+.fc-rule__edit {
+  display: block;
+  width: 100%;
+  min-height: var(--fc-control-height);
+  height: auto;
+  padding: 4px 8px;
+  overflow: hidden;
+  resize: none;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.fc-rules__new {
+  display: grid;
+  gap: var(--fc-space-sm);
+}
+/* The field and Add rule share one height and one top edge (foundry-ie4). */
+.fc-rules__new-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--fc-space-sm);
+}
+.fc-rules__new-row > .fc-rules__add {
+  flex: none;
+  height: var(--fc-control-height);
+  min-height: var(--fc-control-height);
+  padding-block: 0;
+}
+.fc-rules__input {
+  flex: 1 1 auto;
+  font-family: var(--fc-font-ui);
+}
+
+/* ---------- Status footer ---------- */
+.fc-footer {
+  grid-area: footer;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--fc-background);
+  color: var(--fc-foreground);
+  border-top: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+/* Footer item separators are structure: the soft hairline. */
+.fc-footer__item {
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-sm);
+  padding: 0 var(--fc-space-md);
+  border-right: var(--fc-hairline-width) solid var(--fc-line-soft);
+  white-space: nowrap;
+}
+.fc-footer__spacer {
+  flex: 1 1 auto;
+}
+.fc-footer__item--end {
+  border-right: 0;
+  border-left: var(--fc-hairline-width) solid var(--fc-line-soft);
+}
+.fc-footer__status {
+  min-width: 0;
+  overflow: hidden;
+}
+.fc-footer__status:empty {
+  padding: 0;
+  border: 0;
+}
+.fc-footer__status > .fc-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc-footer__source {
+  display: inline-block;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.fc-footer__contrast {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fc-value {
+  font-family: var(--fc-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Dialogs (the design-this-mode confirmation, the unsaved-edits prompt) ----------
+   Flat and square like everything else: a panel with a strong line; the scrim is the only tint. */
+.fc-dialog {
+  --fc-ground: var(--fc-panel);
+  --fc-ink: var(--fc-on-panel);
+  --fc-line: var(--fc-border);
+  box-sizing: border-box;
+  max-width: min(480px, calc(100vw - 48px));
+  margin: auto;
+  padding: var(--fc-space-lg);
+  border: var(--fc-border-width) solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  box-shadow: none;
+  background: var(--fc-panel);
+  color: var(--fc-on-panel);
+  font-family: var(--fc-font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fc-dialog::backdrop {
+  background: color-mix(in srgb, var(--fc-black) 55%, transparent);
+}
+.fc-dialog__title {
+  margin: 0 0 12px;
+}
+.fc-dialog__body > p {
+  margin: 0 0 20px;
+}
+.fc-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fc-space-sm);
+}

@@ -1,0 +1,629 @@
+/*
+ * Catalog families — the resting look of each component (K1, foundry-7dg).
+ *
+ * Reads only the theme's custom properties (roles, tokens, --cmp-* component settings) and variant
+ * attributes. No colour literals: `bun run discipline` scans this file.
+ *
+ * Everything that varies per variant and state (fills, borders, text treatment, focus, disabled,
+ * emphasis) comes from INTERACTION_TABLES through lib/interaction-css.ts, keyed on `data-family`,
+ * and wins over these rules (it is unlayered; this file is @layer components). A family with no table
+ * row for a state keeps what is written here. `data-family` names are the engine's FAMILIES:
+ *   button-primary · button-secondary · button-ghost · button-destructive  (Button variants)
+ *   card · card-elevated                                                   (Card)
+ *   input                             (Input, Textarea, Select trigger — the fixtures' "Inputs")
+ *   checkbox · radio                  (Checkbox and Switch · RadioGroupItem)
+ *   chip-filter · chip-status · label (Toggle · Badge · Label)
+ *   list-item                         (Item)
+ * `<family>@focus` takes that family's focus cells only (the slider thumb takes radio's).
+ */
+@layer components {
+  /* ---------- Icons (U2 walk; the library switch itself is U7's) ----------
+     Every catalog icon says what it is: `data-foundry-icon="functional"` when it carries meaning or
+     affordance on its own (a check, a chevron, an icon-only button's glyph, a spinner, a rating star),
+     `"decorative"` when it sits beside text that already says it. Icon library `none` (the scope's
+     `data-icons`) hides the decorative ones and keeps the functional ones. !important: a layout
+     utility on the icon (flex, inline-block) must not bring it back. */
+  [data-icons="none"] [data-foundry-icon="decorative"] {
+    display: none !important;
+  }
+
+  /* ---------- Buttons ---------- */
+  [data-slot="button"] {
+    border: var(--bw-default) solid transparent;
+    border-radius: var(--radius);
+    background-clip: padding-box;
+    cursor: pointer;
+    outline: none;
+    text-underline-offset: 0.25em;
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* ---------- Cards ---------- */
+  [data-slot="card"] {
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    transition-property: border-color, box-shadow;
+    transition-duration: 150ms;
+  }
+  [data-slot="card-title"] {
+    font-family: var(--font-heading);
+  }
+
+  /* ---------- Inputs (Input, Textarea, Select trigger) ---------- */
+  [data-family~="input"] {
+    border: var(--bw-default) solid var(--input);
+    border-radius: var(--radius);
+    background-color: transparent;
+    color: var(--foreground);
+    outline: none;
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 150ms;
+  }
+  [data-family~="input"]::placeholder {
+    color: var(--dim);
+  }
+  [data-family~="input"]:disabled {
+    cursor: not-allowed;
+  }
+  [data-slot="select-trigger"] {
+    cursor: pointer;
+  }
+
+  /* ---------- Labels ---------- */
+  [data-family~="label"] {
+    color: inherit;
+  }
+  /* A label that wraps a whole Field (a choice card: Kibo's choicebox) takes the label case for its title; the
+     description inside is a sentence: sentence case, plain tracking and the body font, not the label's (foundry-o9z). */
+  [data-family~="label"] [data-slot="field-description"] {
+    font-family: var(--font-body);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  /* ---------- Checkbox, radio, switch ---------- */
+  [data-slot="checkbox"],
+  [data-slot="radio-group-item"],
+  [data-slot="switch"] {
+    border: var(--bw-default) solid var(--input);
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: 150ms;
+  }
+  [data-slot="checkbox"] {
+    border-radius: min(var(--radius), 4px);
+  }
+  [data-slot="checkbox-indicator"] {
+    color: var(--mark-color, currentColor);
+  }
+  [data-slot="radio-group-item"] {
+    border-radius: var(--cmp-radio-radius, 9999px);
+  }
+  [data-slot="radio-group-indicator-dot"] {
+    border-radius: var(--cmp-radio-radius, 9999px);
+    background-color: var(--mark-color, currentColor);
+  }
+
+  /* The switch is the checkbox family: a boolean control. Its knob is the mark. */
+  [data-slot="switch"] {
+    --switch-height: --spacing(5);
+    --switch-width: --spacing(9);
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--switch-height);
+    width: var(--switch-width);
+    padding: --spacing(0.5);
+    border-radius: var(--radius);
+  }
+  [data-slot="switch-thumb"] {
+    display: block;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: max(0px, calc(var(--radius) - var(--bw-default)));
+    background-color: var(--mark-color, var(--border-strong));
+    transition-property: transform, background-color;
+    transition-duration: 150ms;
+  }
+  [data-slot="switch-thumb"][data-checked] {
+    transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+  }
+  [data-slot="switch"]:disabled,
+  [data-slot="switch"][data-disabled] {
+    cursor: not-allowed;
+  }
+
+  /* ---------- Slider ---------- */
+  [data-slot="slider-track"] {
+    border-radius: var(--radius);
+    background-color: var(--muted);
+  }
+  [data-slot="slider-range"] {
+    background-color: var(--primary);
+  }
+  [data-slot="slider-thumb"] {
+    border: var(--bw-default) solid var(--primary);
+    border-radius: var(--cmp-radio-radius, 9999px);
+    background-color: var(--background);
+    cursor: grab;
+    outline: none;
+    transition-property: border-color, box-shadow;
+    transition-duration: 150ms;
+  }
+  [data-slot="slider-control"][data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+
+  /* ---------- Chips ---------- */
+  [data-family~="chip-filter"] {
+    border: var(--bw-default) solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    outline: none;
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 150ms;
+  }
+  /* The tables give chips no disabled row; they take the bundle's disabled opacity. */
+  [data-family~="chip-filter"]:is(:disabled, [data-force-state="disabled"]) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Badge and status chip (family chip-status): shadcn's badge fills; status variants are the
+     status surfaces (role <status>-muted) with the status colour as text and line. */
+  [data-slot="badge"] {
+    border: var(--bw-default) solid transparent;
+    border-radius: calc(var(--radius) * 2.6);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  [data-slot="badge"][data-variant="secondary"] {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  [data-slot="badge"][data-variant="outline"] {
+    border-color: var(--border);
+    background-color: transparent;
+    color: var(--foreground);
+  }
+  [data-slot="badge"][data-variant="ghost"],
+  [data-slot="badge"][data-variant="link"] {
+    background-color: transparent;
+    color: var(--foreground);
+  }
+  [data-slot="badge"][data-variant="destructive"] {
+    border-color: var(--destructive);
+    background-color: var(--destructive-muted);
+    color: var(--destructive);
+  }
+  [data-slot="badge"][data-variant="success"] {
+    border-color: var(--success);
+    background-color: var(--success-muted);
+    color: var(--success);
+  }
+  [data-slot="badge"][data-variant="warning"] {
+    border-color: var(--warning);
+    background-color: var(--warning-muted);
+    color: var(--warning);
+  }
+  [data-slot="badge"][data-variant="info"] {
+    border-color: var(--info);
+    background-color: var(--info-muted);
+    color: var(--info);
+  }
+
+  /* ---------- Alert ---------- */
+  [data-slot="alert"] {
+    border: var(--bw-default) solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+  [data-slot="alert-title"] {
+    font-family: var(--font-heading);
+  }
+  [data-slot="alert-description"] {
+    color: var(--muted-foreground);
+  }
+  [data-slot="alert"]:is([data-variant="destructive"], [data-variant="success"], [data-variant="warning"], [data-variant="info"]) [data-slot="alert-description"] {
+    color: var(--foreground);
+  }
+  [data-slot="alert"][data-variant="destructive"] {
+    border-color: var(--destructive);
+    background-color: var(--destructive-muted);
+    color: var(--destructive);
+  }
+  [data-slot="alert"][data-variant="success"] {
+    border-color: var(--success);
+    background-color: var(--success-muted);
+    color: var(--success);
+  }
+  [data-slot="alert"][data-variant="warning"] {
+    border-color: var(--warning);
+    background-color: var(--warning-muted);
+    color: var(--warning);
+  }
+  [data-slot="alert"][data-variant="info"] {
+    border-color: var(--info);
+    background-color: var(--info-muted);
+    color: var(--info);
+  }
+
+  /* ---------- Tooltip (an inverted block: text-colour fill, canvas-colour text) ---------- */
+  [data-slot="tooltip-content"] {
+    max-width: var(--cmp-tooltip-max-width, 20rem);
+    border-radius: var(--radius);
+    background-color: var(--foreground);
+    color: var(--background);
+    font-family: var(--cmp-tooltip-font, var(--font-body));
+  }
+  [data-slot="tooltip-arrow"] {
+    width: var(--cmp-tooltip-arrow);
+    height: var(--cmp-tooltip-arrow);
+    background-color: var(--foreground);
+    transform: rotate(45deg);
+  }
+  [data-slot="tooltip-arrow"][data-side="top"] {
+    bottom: calc(var(--cmp-tooltip-arrow) / -2);
+  }
+  [data-slot="tooltip-arrow"][data-side="bottom"] {
+    top: calc(var(--cmp-tooltip-arrow) / -2);
+  }
+  [data-slot="tooltip-arrow"]:is([data-side="left"], [data-side="inline-start"]) {
+    right: calc(var(--cmp-tooltip-arrow) / -2);
+  }
+  [data-slot="tooltip-arrow"]:is([data-side="right"], [data-side="inline-end"]) {
+    left: calc(var(--cmp-tooltip-arrow) / -2);
+  }
+
+  /* ---------- Select popup ---------- */
+  [data-slot="select-content"] {
+    border: var(--bw-thin) solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+  [data-slot="select-item"][data-highlighted] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* ---------- List item ---------- */
+  [data-family~="list-item"] {
+    border: 0 solid transparent;
+    border-radius: var(--radius);
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+    text-underline-offset: 0.25em;
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow;
+    transition-duration: 100ms;
+  }
+
+  /* ---------- K2: dialog and dropdown menu (Surface Lift, like the select popup) ----------
+     Fill and text are the popover roles (utilities on the component). The hairline and the elevation are the
+     theme's: a flat theme's overlays stay flat, a heavy-border theme's keep its line. */
+  [data-slot="dialog-overlay"] {
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  [data-slot="dialog-content"] {
+    border: var(--bw-thin) solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"] {
+    border: var(--bw-thin) solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ---------- K2: avatar (the bundle's components.avatar.radius) ---------- */
+  [data-slot="avatar"],
+  [data-slot="avatar"]::after,
+  [data-slot="avatar-image"],
+  [data-slot="avatar-fallback"],
+  [data-slot="avatar-badge"],
+  [data-slot="avatar-group-count"] {
+    border-radius: var(--cmp-avatar-radius, 9999px);
+  }
+
+  /* ---------- K2: progress (the bundle's radius, not a stock pill) ---------- */
+  [data-slot="progress-track"] {
+    border-radius: var(--radius);
+  }
+
+  /* ---------- K2: blockquote (the bundle's components.blockquote) ---------- */
+  [data-slot="blockquote"] {
+    padding-inline-start: calc(var(--spacing-base) * var(--density) * 3);
+    border-left: var(--cmp-blockquote-rule-width, var(--bw-default)) solid var(--cmp-blockquote-rule-color, var(--border));
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--cmp-blockquote-font-size, var(--font-size-base));
+    font-style: var(--cmp-blockquote-font-style, italic);
+    line-height: 1.45;
+  }
+  [data-slot="blockquote-caption"] {
+    font-style: normal;
+  }
+
+  /* ---------- shadcn core, the whole set (foundry-77j) ----------
+     Overlays sit on Surface Lift like K2's dialog and dropdown menu: fill and text are the popover roles (utilities on
+     the components); the hairline and the elevation are the theme's, in place of the stock `ring-foreground/10`,
+     `shadow-md` / `shadow-lg` and `bg-black/10` backdrops. */
+  [data-slot="popover-content"],
+  [data-slot="hover-card-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="menubar-content"],
+  [data-slot="combobox-content"],
+  [data-slot="navigation-menu-popup"] {
+    border: var(--bw-thin) solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  [data-slot="context-menu-sub-content"],
+  [data-slot="menubar-sub-content"] {
+    border: var(--bw-thin) solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  [data-slot="alert-dialog-overlay"],
+  [data-slot="sheet-overlay"],
+  [data-slot="drawer-overlay"] {
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  [data-slot="alert-dialog-content"] {
+    border: var(--bw-thin) solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  [data-slot="sheet-content"],
+  [data-slot="toast"] {
+    box-shadow: var(--shadow-lg);
+  }
+  [data-slot="menubar"] {
+    box-shadow: var(--shadow-sm);
+  }
+  [data-slot="native-select"] {
+    cursor: pointer;
+  }
+
+  /* The catalog's Button under an item's own slot name (shadcn names the part: `carousel-next`, `pagination-link`, …):
+     the same resting look as [data-slot="button"] above; its family (data-family) still draws fill and states. */
+  [data-slot="alert-dialog-action"],
+  [data-slot="alert-dialog-cancel"],
+  [data-slot="carousel-previous"],
+  [data-slot="carousel-next"],
+  [data-slot="attachment-action"],
+  [data-slot="combobox-trigger"],
+  [data-slot="combobox-clear"],
+  [data-slot="input-group-button"],
+  [data-slot="combobox-chip-remove"],
+  [data-slot="message-scroller-button"],
+  [data-slot="pagination-link"],
+  [data-slot="questionnaire-previous"],
+  [data-slot="questionnaire-skip"],
+  [data-slot="questionnaire-next"],
+  [data-slot="questionnaire-submit"],
+  [data-slot="sidebar-trigger"],
+  [data-slot="toast-action"],
+  [data-slot="toast-close"] {
+    border: var(--bw-default) solid transparent;
+    border-radius: var(--radius);
+    background-clip: padding-box;
+    cursor: pointer;
+    outline: none;
+    text-underline-offset: 0.25em;
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* The catalog's Button rendered as an overlay's trigger (`<DialogTrigger render={<Button />}>`, tooltip, dropdown
+     menu, popover, sheet, drawer, collapsible, alert dialog, …; foundry-ffd): the trigger's own slot name replaces the
+     Button's `data-slot="button"`, so the rules above missed it and it kept no border and no radius. Keyed on the part
+     (any `…-trigger`) and the Button's family, so a trigger that is not a Button keeps its own look. Studio only: in
+     the export the Button's `slot-button` class stays on it whatever its data-slot (registry/css.ts drops rules scoped
+     to [data-foundry-theme]). */
+  [data-foundry-theme] [data-slot$="-trigger"]:is([data-family~="button-primary"], [data-family~="button-secondary"], [data-family~="button-ghost"], [data-family~="button-destructive"]) {
+    border: var(--bw-default) solid transparent;
+    border-radius: var(--radius);
+    background-clip: padding-box;
+    cursor: pointer;
+    outline: none;
+    text-underline-offset: 0.25em;
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* ---------- Kibo UI image crop (foundry-mnp) ----------
+     react-image-crop's own stylesheet (ReactCrop.css), which the item no longer imports: its colours were literals
+     (#fff, #444, #0003, #08f). The same structure on the theme's roles, under the item's slot: the selection's dashed
+     line and the handles' rim on `background`, the handles' fill on `foreground` at 20%, the rule of thirds on
+     `background` at 40%, focus on `ring`. A circular crop takes the bundle's avatar corner. The marching-ants
+     animation and the coarse-pointer handle size (a keyframes and a media block) are left out. */
+  [data-slot="image-crop-content"] .ReactCrop {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    cursor: crosshair;
+  }
+  [data-slot="image-crop-content"] .ReactCrop--disabled,
+  [data-slot="image-crop-content"] .ReactCrop--locked,
+  [data-slot="image-crop-content"] .ReactCrop--disabled .ReactCrop__crop-selection,
+  [data-slot="image-crop-content"] .ReactCrop--disabled .ReactCrop__drag-handle {
+    cursor: inherit;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__child-wrapper {
+    max-height: inherit;
+    overflow: hidden;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__child-wrapper > img,
+  [data-slot="image-crop-content"] .ReactCrop__child-wrapper > video {
+    display: block;
+    max-width: 100%;
+    max-height: inherit;
+  }
+  [data-slot="image-crop-content"] .ReactCrop:not(.ReactCrop--disabled) .ReactCrop__child-wrapper > img,
+  [data-slot="image-crop-content"] .ReactCrop:not(.ReactCrop--disabled) .ReactCrop__child-wrapper > video,
+  [data-slot="image-crop-content"] .ReactCrop:not(.ReactCrop--disabled) .ReactCrop__crop-selection {
+    touch-action: none;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__crop-mask {
+    position: absolute;
+    inset: 0;
+    width: calc(100% + 0.5px);
+    height: calc(100% + 0.5px);
+    pointer-events: none;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__crop-selection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    cursor: move;
+    outline: var(--bw-thin) dashed var(--background);
+  }
+  [data-slot="image-crop-content"] .ReactCrop--circular-crop .ReactCrop__crop-selection {
+    border-radius: var(--cmp-avatar-radius, 9999px);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__crop-selection:focus {
+    outline: var(--bw-heavy) solid var(--ring);
+    outline-offset: -1px;
+  }
+  [data-slot="image-crop-content"] .ReactCrop--invisible-crop .ReactCrop__crop-mask,
+  [data-slot="image-crop-content"] .ReactCrop--invisible-crop .ReactCrop__crop-selection {
+    display: none;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::before,
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::after,
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::before,
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::after {
+    content: "";
+    display: block;
+    position: absolute;
+    background-color: color-mix(in oklab, var(--background) 40%, transparent);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::before,
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::after {
+    width: 1px;
+    height: 100%;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::before {
+    left: 33.3333%;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-vt::after {
+    left: 66.6667%;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::before,
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::after {
+    width: 100%;
+    height: 1px;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::before {
+    top: 33.3333%;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__rule-of-thirds-hz::after {
+    top: 66.6667%;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: var(--bw-thin) solid var(--background);
+    background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-handle:focus {
+    background-color: var(--ring);
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-nw {
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    cursor: nw-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-n {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: n-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-ne {
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    cursor: ne-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-e {
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
+    cursor: e-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-se {
+    bottom: 0;
+    right: 0;
+    transform: translate(50%, 50%);
+    cursor: se-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-s {
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    cursor: s-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-sw {
+    bottom: 0;
+    left: 0;
+    transform: translate(-50%, 50%);
+    cursor: sw-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop .ord-w {
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    cursor: w-resize;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-bar {
+    position: absolute;
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-bar.ord-n {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    transform: translateY(-50%);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-bar.ord-e {
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    transform: translateX(50%);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-bar.ord-s {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    transform: translateY(50%);
+  }
+  [data-slot="image-crop-content"] .ReactCrop__drag-bar.ord-w {
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+  [data-slot="image-crop-content"] .ReactCrop--new-crop .ReactCrop__drag-bar,
+  [data-slot="image-crop-content"] .ReactCrop--new-crop .ReactCrop__drag-handle,
+  [data-slot="image-crop-content"] .ReactCrop--fixed-aspect .ReactCrop__drag-bar,
+  [data-slot="image-crop-content"] .ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-n,
+  [data-slot="image-crop-content"] .ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-e,
+  [data-slot="image-crop-content"] .ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-s,
+  [data-slot="image-crop-content"] .ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-w {
+    display: none;
+  }
+}

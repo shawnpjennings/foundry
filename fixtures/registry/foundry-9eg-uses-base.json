@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "foundry-9eg-uses-base",
+  "type": "registry:component",
+  "title": "foundry-9eg uses base",
+  "description": "A local fixture registry item for foundry-9eg's test (2026-10-06): depends on foundry-9eg-base, so adding it installs both. Shaped like an assistant-ui element (registry:component under components/assistant-ui/elements), in no install set; served by the test under the @assistant-ui namespace of a throwaway copy.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@assistant-ui/foundry-9eg-base"
+  ],
+  "files": [
+    {
+      "path": "components/assistant-ui/elements/foundry-9eg-uses-base.tsx",
+      "type": "registry:component",
+      "content": "import { Foundry9egBase } from \"@/components/assistant-ui/elements/foundry-9eg-base\";\n\n/** foundry-9eg's fixture: an item that depends on foundry-9eg-base. Reads only the theme's roles. */\nexport function Foundry9egUsesBase({ label }: { label: string }) {\n  return (\n    <div data-slot=\"foundry-9eg-uses-base\" className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n      <Foundry9egBase>{label}</Foundry9egBase>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

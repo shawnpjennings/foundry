@@ -1,0 +1,194 @@
+<title>Foundry Kitchen-Sink Goldens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column; a sticky preset switch; the screenshots stacked at their native width, scaled down on small screens. */
+:root { --bg:#ffffff; --fg:#0b0b0b; --muted:#5b5b5b; --rule:#0b0b0b; --soft:#f1f1ef; --todo:#0b0b0b; --todo-bg:#ffe14d;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d0d0d; --fg:#f2f2f2; --muted:#a3a3a3; --rule:#f2f2f2; --soft:#1b1b1b; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0d0d0d; --fg:#f2f2f2; --muted:#a3a3a3; --rule:#f2f2f2; --soft:#1b1b1b; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:16px/1.55 var(--display); }
+.wrap { max-width:1080px; margin:0 auto; padding-inline:16px; padding-block:28px 64px; display:grid; gap:28px; }
+h1 { font:800 clamp(28px,5vw,40px)/1.08 var(--display); margin:0; text-wrap:balance; }
+p { margin:0; max-width:68ch; }
+.eyebrow { font:600 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:10px; }
+.mono { font-family:var(--mono); font-size:.92em; }
+.ask { border:3px solid var(--rule); padding:18px; display:grid; gap:10px; }
+.chip { display:inline-block; font:600 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.06em; padding:5px 7px; border:2px solid var(--todo); color:var(--todo); background:var(--todo-bg); }
+ul { margin:0; padding-left:20px; display:grid; gap:4px; }
+.tabs { position:sticky; top:env(safe-area-inset-top,0px); z-index:2; background:var(--bg); display:flex; flex-wrap:wrap; gap:0; border:3px solid var(--rule); }
+.tabs button { flex:1 1 120px; font:800 15px/1 var(--display); text-transform:uppercase; letter-spacing:.06em; padding:14px 10px; background:var(--bg); color:var(--fg); border:0; border-right:1px solid var(--rule); cursor:pointer; }
+.tabs button:last-child { border-right:0; }
+.tabs button[aria-selected="true"] { background:var(--fg); color:var(--bg); }
+.tabs button:focus-visible { outline:3px solid var(--todo-bg); outline-offset:-6px; }
+.shots { display:grid; gap:0; border:3px solid var(--rule); }
+.shots img { display:block; width:100%; height:auto; }
+.note { font-size:14px; color:var(--muted); }
+.views { position: static; border-bottom: 0; }
+.views button[aria-selected="true"] { background:var(--todo-bg); color:var(--todo); }
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Foundry v1 · decision 13 · foundry-65g · re-captured 2026-10-13 11:20 CDT with every fix from your review (rounds 1-5)</div>
+  <h1>Kitchen-sink goldens: approve or red-pen</h1>
+</header>
+<section class="ask">
+  <div><span class="chip">Your call</span></div>
+  <p>These are the new kitchen-sink candidates, one per preset, captured after all the registry installs. Each image shows the light pane on the left and the dark pane on the right, top to bottom, ending with the Pages previews.</p>
+  <ul>
+    <li><b>Approve:</b> reply "approve goldens". They become <span class="mono">golden/sink-neutral.png</span>, <span class="mono">sink-rawblock.png</span> and <span class="mono">sink-voicebox.png</span>.</li>
+    <li><b>Red-pen:</b> name the preset and the section that looks wrong.</li>
+    <li><b>Neutral pairing</b> (the PRD's judgement item): judge it on the Neutral tab, in the Type specimen section.</li>
+  </ul>
+</section>
+<nav class="tabs views" role="tablist" aria-label="View">
+  <button id="view-sink" role="tab" aria-selected="true" data-view="sink">Kitchen sink</button>
+  <button id="view-aui" role="tab" aria-selected="false" data-view="aui">assistant-ui (149)</button>
+</nav>
+<nav class="tabs presets" role="tablist" aria-label="Preset">
+  <button id="tab-neutral" role="tab" aria-selected="true" data-preset="neutral">Neutral</button>
+  <button id="tab-rawblock" role="tab" aria-selected="false" data-preset="rawblock">RawBlock</button>
+  <button id="tab-voicebox" role="tab" aria-selected="false" data-preset="voicebox">VoiceBox</button>
+</nav>
+<div class="shots" id="panel-neutral" data-view="sink" data-preset="neutral" role="tabpanel"><img src="img/sink-neutral-00.jpg" alt="neutral kitchen sink, part 1 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-01.jpg" alt="neutral kitchen sink, part 2 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-02.jpg" alt="neutral kitchen sink, part 3 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-03.jpg" alt="neutral kitchen sink, part 4 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-04.jpg" alt="neutral kitchen sink, part 5 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-05.jpg" alt="neutral kitchen sink, part 6 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-06.jpg" alt="neutral kitchen sink, part 7 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-07.jpg" alt="neutral kitchen sink, part 8 of 9" loading="lazy" width="1440">
+<img src="img/sink-neutral-08.jpg" alt="neutral kitchen sink, part 9 of 9" loading="lazy" width="1440"></div>
+<div class="shots" id="panel-rawblock" data-view="sink" data-preset="rawblock" role="tabpanel" hidden><img src="img/sink-rawblock-00.jpg" alt="rawblock kitchen sink, part 1 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-01.jpg" alt="rawblock kitchen sink, part 2 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-02.jpg" alt="rawblock kitchen sink, part 3 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-03.jpg" alt="rawblock kitchen sink, part 4 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-04.jpg" alt="rawblock kitchen sink, part 5 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-05.jpg" alt="rawblock kitchen sink, part 6 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-06.jpg" alt="rawblock kitchen sink, part 7 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-07.jpg" alt="rawblock kitchen sink, part 8 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-08.jpg" alt="rawblock kitchen sink, part 9 of 10" loading="lazy" width="1440">
+<img src="img/sink-rawblock-09.jpg" alt="rawblock kitchen sink, part 10 of 10" loading="lazy" width="1440"></div>
+<div class="shots" id="panel-voicebox" data-view="sink" data-preset="voicebox" role="tabpanel" hidden><img src="img/sink-voicebox-00.jpg" alt="voicebox kitchen sink, part 1 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-01.jpg" alt="voicebox kitchen sink, part 2 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-02.jpg" alt="voicebox kitchen sink, part 3 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-03.jpg" alt="voicebox kitchen sink, part 4 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-04.jpg" alt="voicebox kitchen sink, part 5 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-05.jpg" alt="voicebox kitchen sink, part 6 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-06.jpg" alt="voicebox kitchen sink, part 7 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-07.jpg" alt="voicebox kitchen sink, part 8 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-08.jpg" alt="voicebox kitchen sink, part 9 of 10" loading="lazy" width="1440">
+<img src="img/sink-voicebox-09.jpg" alt="voicebox kitchen sink, part 10 of 10" loading="lazy" width="1440"></div>
+<div class="shots" id="panel-aui-neutral" data-view="aui" data-preset="neutral" role="tabpanel" hidden><img src="img/aui-neutral-00.jpg" alt="neutral assistant-ui items, part 1 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-01.jpg" alt="neutral assistant-ui items, part 2 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-02.jpg" alt="neutral assistant-ui items, part 3 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-03.jpg" alt="neutral assistant-ui items, part 4 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-04.jpg" alt="neutral assistant-ui items, part 5 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-05.jpg" alt="neutral assistant-ui items, part 6 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-06.jpg" alt="neutral assistant-ui items, part 7 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-07.jpg" alt="neutral assistant-ui items, part 8 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-08.jpg" alt="neutral assistant-ui items, part 9 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-09.jpg" alt="neutral assistant-ui items, part 10 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-10.jpg" alt="neutral assistant-ui items, part 11 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-11.jpg" alt="neutral assistant-ui items, part 12 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-12.jpg" alt="neutral assistant-ui items, part 13 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-13.jpg" alt="neutral assistant-ui items, part 14 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-14.jpg" alt="neutral assistant-ui items, part 15 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-15.jpg" alt="neutral assistant-ui items, part 16 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-16.jpg" alt="neutral assistant-ui items, part 17 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-17.jpg" alt="neutral assistant-ui items, part 18 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-18.jpg" alt="neutral assistant-ui items, part 19 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-19.jpg" alt="neutral assistant-ui items, part 20 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-20.jpg" alt="neutral assistant-ui items, part 21 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-21.jpg" alt="neutral assistant-ui items, part 22 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-22.jpg" alt="neutral assistant-ui items, part 23 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-23.jpg" alt="neutral assistant-ui items, part 24 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-24.jpg" alt="neutral assistant-ui items, part 25 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-25.jpg" alt="neutral assistant-ui items, part 26 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-26.jpg" alt="neutral assistant-ui items, part 27 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-27.jpg" alt="neutral assistant-ui items, part 28 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-28.jpg" alt="neutral assistant-ui items, part 29 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-29.jpg" alt="neutral assistant-ui items, part 30 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-30.jpg" alt="neutral assistant-ui items, part 31 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-31.jpg" alt="neutral assistant-ui items, part 32 of 33" loading="lazy" width="1048">
+<img src="img/aui-neutral-32.jpg" alt="neutral assistant-ui items, part 33 of 33" loading="lazy" width="1048"></div>
+<div class="shots" id="panel-aui-rawblock" data-view="aui" data-preset="rawblock" role="tabpanel" hidden><img src="img/aui-rawblock-00.jpg" alt="rawblock assistant-ui items, part 1 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-01.jpg" alt="rawblock assistant-ui items, part 2 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-02.jpg" alt="rawblock assistant-ui items, part 3 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-03.jpg" alt="rawblock assistant-ui items, part 4 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-04.jpg" alt="rawblock assistant-ui items, part 5 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-05.jpg" alt="rawblock assistant-ui items, part 6 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-06.jpg" alt="rawblock assistant-ui items, part 7 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-07.jpg" alt="rawblock assistant-ui items, part 8 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-08.jpg" alt="rawblock assistant-ui items, part 9 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-09.jpg" alt="rawblock assistant-ui items, part 10 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-10.jpg" alt="rawblock assistant-ui items, part 11 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-11.jpg" alt="rawblock assistant-ui items, part 12 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-12.jpg" alt="rawblock assistant-ui items, part 13 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-13.jpg" alt="rawblock assistant-ui items, part 14 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-14.jpg" alt="rawblock assistant-ui items, part 15 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-15.jpg" alt="rawblock assistant-ui items, part 16 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-16.jpg" alt="rawblock assistant-ui items, part 17 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-17.jpg" alt="rawblock assistant-ui items, part 18 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-18.jpg" alt="rawblock assistant-ui items, part 19 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-19.jpg" alt="rawblock assistant-ui items, part 20 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-20.jpg" alt="rawblock assistant-ui items, part 21 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-21.jpg" alt="rawblock assistant-ui items, part 22 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-22.jpg" alt="rawblock assistant-ui items, part 23 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-23.jpg" alt="rawblock assistant-ui items, part 24 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-24.jpg" alt="rawblock assistant-ui items, part 25 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-25.jpg" alt="rawblock assistant-ui items, part 26 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-26.jpg" alt="rawblock assistant-ui items, part 27 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-27.jpg" alt="rawblock assistant-ui items, part 28 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-28.jpg" alt="rawblock assistant-ui items, part 29 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-29.jpg" alt="rawblock assistant-ui items, part 30 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-30.jpg" alt="rawblock assistant-ui items, part 31 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-31.jpg" alt="rawblock assistant-ui items, part 32 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-32.jpg" alt="rawblock assistant-ui items, part 33 of 34" loading="lazy" width="1048">
+<img src="img/aui-rawblock-33.jpg" alt="rawblock assistant-ui items, part 34 of 34" loading="lazy" width="1048"></div>
+<div class="shots" id="panel-aui-voicebox" data-view="aui" data-preset="voicebox" role="tabpanel" hidden><img src="img/aui-voicebox-00.jpg" alt="voicebox assistant-ui items, part 1 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-01.jpg" alt="voicebox assistant-ui items, part 2 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-02.jpg" alt="voicebox assistant-ui items, part 3 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-03.jpg" alt="voicebox assistant-ui items, part 4 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-04.jpg" alt="voicebox assistant-ui items, part 5 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-05.jpg" alt="voicebox assistant-ui items, part 6 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-06.jpg" alt="voicebox assistant-ui items, part 7 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-07.jpg" alt="voicebox assistant-ui items, part 8 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-08.jpg" alt="voicebox assistant-ui items, part 9 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-09.jpg" alt="voicebox assistant-ui items, part 10 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-10.jpg" alt="voicebox assistant-ui items, part 11 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-11.jpg" alt="voicebox assistant-ui items, part 12 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-12.jpg" alt="voicebox assistant-ui items, part 13 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-13.jpg" alt="voicebox assistant-ui items, part 14 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-14.jpg" alt="voicebox assistant-ui items, part 15 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-15.jpg" alt="voicebox assistant-ui items, part 16 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-16.jpg" alt="voicebox assistant-ui items, part 17 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-17.jpg" alt="voicebox assistant-ui items, part 18 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-18.jpg" alt="voicebox assistant-ui items, part 19 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-19.jpg" alt="voicebox assistant-ui items, part 20 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-20.jpg" alt="voicebox assistant-ui items, part 21 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-21.jpg" alt="voicebox assistant-ui items, part 22 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-22.jpg" alt="voicebox assistant-ui items, part 23 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-23.jpg" alt="voicebox assistant-ui items, part 24 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-24.jpg" alt="voicebox assistant-ui items, part 25 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-25.jpg" alt="voicebox assistant-ui items, part 26 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-26.jpg" alt="voicebox assistant-ui items, part 27 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-27.jpg" alt="voicebox assistant-ui items, part 28 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-28.jpg" alt="voicebox assistant-ui items, part 29 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-29.jpg" alt="voicebox assistant-ui items, part 30 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-30.jpg" alt="voicebox assistant-ui items, part 31 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-31.jpg" alt="voicebox assistant-ui items, part 32 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-32.jpg" alt="voicebox assistant-ui items, part 33 of 34" loading="lazy" width="1048">
+<img src="img/aui-voicebox-33.jpg" alt="voicebox assistant-ui items, part 34 of 34" loading="lazy" width="1048"></div>
+<p class="note">Captured at 1440 px wide: the whole studio, header and side rail included, as the golden files are. The assistant-ui view shows your 149 assistant-ui elements from the studio's Registries view (light pane on the left, dark on the right). It's for looking, not a golden. The rest of the Registries view is kept as reference tiles outside the repo.</p>
+</div>
+<script>
+let view="sink", preset="neutral";
+const vt=[...document.querySelectorAll('.views [role=tab]')], pt=[...document.querySelectorAll('.presets [role=tab]')];
+function show(){ vt.forEach(b=>b.setAttribute('aria-selected', b.dataset.view===view)); pt.forEach(b=>b.setAttribute('aria-selected', b.dataset.preset===preset));
+  document.querySelectorAll('.shots').forEach(d=>{ d.hidden = !(d.dataset.view===view && d.dataset.preset===preset); });
+  try{localStorage.setItem('v',view);localStorage.setItem('p',preset)}catch(e){} }
+vt.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;show()}));
+pt.forEach(b=>b.addEventListener('click',()=>{preset=b.dataset.preset;show()}));
+try{ view=localStorage.getItem('v')||view; preset=localStorage.getItem('p')||preset; }catch(e){}
+show();
+</script>

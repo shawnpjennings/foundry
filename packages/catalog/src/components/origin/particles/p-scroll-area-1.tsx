@@ -1,0 +1,26 @@
+// Origin UI (coss ui) particle p-scroll-area-1 — @coss/p-scroll-area-1 (MIT), installed with shadcn@4.21.0 into
+// components/origin/particles (foundry-qwt); its primitives are the catalog's coss primitives
+// (components/origin). Foundry patch: a named export beside its default (`PScrollArea1`: the proof page imports it by
+// name) only.
+import { ScrollArea } from "@foundry/catalog/components/origin/scroll-area";
+
+const tags = Array.from({ length: 50 }, (_, i) => `v1.0.0-alpha.${i}`);
+
+export default function Particle() {
+  return (
+    <ScrollArea className="h-64 rounded-lg border">
+      <div className="px-4 py-2">
+        <h4 className="mb-2 font-medium text-sm">Tags</h4>
+        <div className="flex flex-col gap-1">
+          {tags.map((tag) => (
+            <div className="text-sm" key={tag}>
+              {tag}
+            </div>
+          ))}
+        </div>
+      </div>
+    </ScrollArea>
+  );
+}
+
+export { Particle as PScrollArea1 };

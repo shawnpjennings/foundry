@@ -1,0 +1,15 @@
+{
+  "name": "@foundry/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": { "foundry": "./src/index.ts" },
+  "dependencies": {
+    "@foundry/engine": "workspace:*",
+    "playwright": "1.59.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1"
+  }
+}

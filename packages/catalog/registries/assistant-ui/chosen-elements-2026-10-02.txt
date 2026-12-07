@@ -1,0 +1,149 @@
+loading-state	Loader
+thinking-indicator	Thinking indicator
+streaming-text	Streaming text
+typing-indicator	Typing indicator
+reasoning-effort	Reasoning effort
+guardrail-notice	Guardrail notice
+message-pair	Message pair
+message-branches	Message branches
+message-actions	Message actions
+error-state	Error state
+message-queue	Message queue
+edit-message	Edit a sent message
+feedback-dialog	Feedback dialog
+stopped-run	Stopped run
+day-separator	Timestamps
+speaker-identity	Speaker identity
+regenerate-menu	Regenerate with
+confidence-marker	Confidence
+tool-call	Tool call
+tool-timeline	Tool timeline
+terminal-block	Terminal block
+code-diff	Code diff
+reviewable-diff	Reviewable diff
+file-tree	File tree
+elicitation-form	Elicitation form
+mcp-server-panel	Server panel
+tool-error	Tool failure
+permission-grant	Permission grant
+computer-use	Computer use
+code-runner	Code runner
+web-search	Web search
+inline-citation	Inline citation
+link-preview	Link preview
+image-generation	Image generation
+image-gallery	Image gallery
+retrieval-chunks	Retrieval chunks
+document-reference	Document reference
+memory-chips	Memory
+research-report	Research report
+map-answer	Map
+geo-map	Geo map
+data-table	Data table
+number-ticker	Number ticker
+chart	Chart
+media-player	Media player
+web-preview	Web preview
+diagram	Diagram
+flow-graph	Flow graph
+activity-graph	Activity graph
+math-block	Math
+spec-sheet	Spec sheet
+comparison-card	Comparison
+timeline	Timeline
+job-progress	Job progress
+score-breakdown	Score breakdown
+agent-plan	Agent plan
+subagent-list	Subagent list
+task-card	Task card
+agent-status	Agent status
+approval-card	Approval card
+option-list	Option list
+question-flow	Question flow
+recommendation-card	Recommendation card
+artifact-card	Artifact card
+todo-list	Todo list
+agent-card	Agent card
+agent-handoff	Handoff
+background-inbox	Background runs
+checkpoint-history	Checkpoints
+schedule-card	Schedule
+trace-waterfall	Trace waterfall
+cost-meter	Cost meter
+quota-banner	Quota banner
+composer	Composer
+composer-slash-commands	Slash commands
+composer-mentions	Mentions
+composer-attachments	Attachments
+composer-model-picker	Models
+composer-voice	Dictation
+composer-context	Context
+draft-restore	Draft restore
+context-breakdown	Context breakdown
+prompt-library	Prompt library
+command-palette	Command palette
+voice-conversation	Voice conversation
+read-aloud	Read aloud
+chat-panel	Chat panel
+empty-state	Empty state
+scroll-anchor	Scroll anchor
+canvas-split	Canvas
+connection-state	Connection state
+shared-conversation	Shared conversation
+conversation-search	Search in conversation
+thread-search	Thread search
+launcher-bubble	Launcher
+settings-panel	Settings
+onboarding	Onboarding
+mobile-composer	Mobile composer
+thread	Thread
+assistant-modal	Assistant modal
+assistant-sidebar	Assistant sidebar
+thread-list	Thread list
+orb	Orb
+reasoning	Reasoning
+message-timing	Message timing
+conversation-map	Conversation map
+context-display	Context display
+mcp-config	MCP config dialog
+attachment	Attachment
+follow-up-suggestions	Follow-up suggestions
+tool-fallback	Tool fallback
+tool-group	Tool group
+quote	Quote
+sources	Sources
+image	Image
+file	File
+model-selector	Model selector
+composer-trigger-popover	Composer trigger popover
+directive-text	Directive text
+markdown-text	Markdown text
+syntax-highlighter	Syntax highlighter
+shiki-highlighter	Shiki highlighter
+mermaid-diagram	Mermaid diagram
+generative-ui	Generative UI
+tooltip-icon-button	Tooltip icon button
+logos	Model logos
+heat-graph	Heat graph
+generative-stays	Riverside Loft
+generative-booking	Table reservation
+generative-order-status	Order tracking
+generative-flight-tracker	Flight tracker
+generative-portfolio	Portfolio overview
+generative-create-event	Create event
+generative-view-event	View event
+generative-weather-current	Current weather
+generative-ride-status	Ride status
+generative-draft-email	Draft email
+generative-cart	Shopping cart
+generative-playlist	Playlist
+generative-channel-message	Channel message
+generative-receipt	Purchase receipt
+generative-chart-area	Weekly active users
+generative-player-card	Player card
+generative-event-session	Conference session
+generative-notify-confirm	Confirm dialog
+generative-chart-line	Response time
+generative-create-task	Create task
+generative-software-purchase	Software purchase
+generative-chart-bars	Support tickets

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "foundry-9eg-base",
+  "type": "registry:component",
+  "title": "foundry-9eg base",
+  "description": "A local fixture registry item for foundry-9eg's test (2026-10-06): installed first as another item's dependency, then added by itself. Shaped like an assistant-ui element (registry:component under components/assistant-ui/elements), in no install set; served by the test under the @assistant-ui namespace of a throwaway copy.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/assistant-ui/elements/foundry-9eg-base.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\n/** foundry-9eg's fixture: the dependency. Reads only the theme's roles. */\nexport function Foundry9egBase({ children }: { children?: ReactNode }) {\n  return (\n    <span data-slot=\"foundry-9eg-base\" className=\"inline-flex items-center border border-border bg-card px-2 text-card-foreground\">\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

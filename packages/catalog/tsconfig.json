@@ -1,0 +1,17 @@
+{
+  "//": "Read by the shadcn CLI (components.json aliases → paths). The repo typecheck is the root tsconfig.json; @foundry/catalog/* resolves there through this package's exports (self-reference).",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@foundry/catalog/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
